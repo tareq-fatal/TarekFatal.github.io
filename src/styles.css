@@ -448,25 +448,23 @@ section{padding:clamp(4.5rem,9vw,7rem) 0}
 .portrait-ph .ph{font-size:.75rem}
 .pname{font-size:1.5rem;font-weight:700;margin:0}
 .prole{color:var(--muted);margin:0 0 .8rem;font-weight:500}
-.pfacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:0 0 1rem}
+.pfacts{display:grid;grid-template-columns:1fr;gap:10px;width:100%;margin:0 0 1rem}
 .pfacts div{background:var(--surface-2);border-radius:12px;padding:10px 8px}
 .pfacts dt{font-size:.78rem;color:var(--muted);margin-bottom:2px}
 .pfacts dd{margin:0;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 .pchips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pchips li{border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;font-size:.88rem;color:var(--text);background:var(--surface)}
-.stats.compact{margin-top:2rem}
-.skill{display:flex;flex-direction:column}
-.tl-grid{display:grid;gap:2rem}
-@media (min-width:960px){.tl-grid{grid-template-columns:.8fr 1.2fr;align-items:start}}
-.tl-grid .section-head .btn{margin-top:1rem}
-.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;border-inline-start:2px solid var(--line-strong)}
-.timeline li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:0 0 1.6rem 1.4rem;position:relative}
-.timeline li::before{content:"";position:absolute;inset-inline-start:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
-.timeline h3{margin:0 0 .3rem;font-size:1.05rem}
-.timeline p{margin:0;color:var(--muted)}
-.tl-year{font-weight:600;color:var(--muted);font-size:.92rem}
-@media (max-width:560px){.timeline li{grid-template-columns:1fr;gap:4px}}
+.offer-top{display:flex;align-items:center;gap:14px;margin-bottom:1rem}
+.offer-top .card-icon{margin:0}
+.offer-top .tag{margin:0;align-self:center}
+.offer .sar{margin-bottom:.4rem}
+.offer .extra{margin-top:1rem;font-weight:600;color:var(--text)}
+.offer-cta{margin-top:auto;padding-top:1.4rem}
+.steps.three li::before{margin-bottom:1rem}
+.recruiter{margin-top:1.4rem}
+.topics .chips{flex-wrap:wrap;overflow:visible}
+.topics .chip-r span{min-height:44px}
 .three{display:grid;gap:12px}
 @media (min-width:560px){.three{grid-template-columns:repeat(3,1fr)}}
 .profiles-h{margin:2rem 0 .6rem;font-size:1rem}

@@ -1,0 +1,14 @@
+# Danke-Liste – eine Zeile pro Zahlung: Datum (TT.MM.JJJJ), Leerzeichen, Betrag in Euro.
+# Den Betrag nur als Zahl schreiben, ohne Euro-Zeichen. Beispiel:
+#   18.11.2026  25
+# Die Seite zeigt jeden Betrag als Kaffee (je 5 Euro einer), Setzling (ab 15 Euro),
+# Bäumchen (ab 25 Euro) oder Baum (ab 50 Euro). Die neuesten Einträge stehen oben.
+# Bitte keine Namen oder Texte eintragen – angezeigt werden nur Datum und Pflanze.
+# Zeilen mit # am Anfang werden ignoriert.
+# --- Beispiel-Einträge für die Vorschau (vor dem Livegang löschen) ---
+02.11.2026  5
+05.11.2026  15
+09.11.2026  10
+12.11.2026  25
+15.11.2026  5
+18.11.2026  50

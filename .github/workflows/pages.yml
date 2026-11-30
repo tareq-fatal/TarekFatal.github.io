@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Vorübergehend: Es wird nur die schlichte Platzhalterseite aus maintenance/ veröffentlicht.
+# Der frühere Build (src/build.mjs) ist deaktiviert und wird nicht ausgeliefert.
+
 on:
   push:
     branches: [main]
@@ -19,15 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node src/build.mjs
-      - run: node src/tools/check-terms.mjs dist
-      - run: node src/tools/check-name.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: maintenance
   deploy:
     needs: build
     runs-on: ubuntu-latest

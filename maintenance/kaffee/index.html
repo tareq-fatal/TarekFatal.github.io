@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="de">
+<html lang="bs" class="pending">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Kauf mir einen Kaffee</title>
-<meta name="description" content="Wenn dir meine Beiträge gefallen, freue ich mich über einen Kaffee – direkt über PayPal.">
+<title>Muharema Habibovic – Počasti me kahvom</title>
+<meta name="description" content="Ako ti se sviđaju moje objave, počasti me kahvom – direktno putem PayPala. Kauf mir einen Kaffee · Treat me to a coffee · اشترِ لي فنجان قهوة">
 <link rel="canonical" href="https://tarekfatal.com/kaffee/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tarekfatal.com/kaffee/">
-<meta property="og:title" content="Kauf mir einen Kaffee">
-<meta property="og:description" content="Wenn dir meine Beiträge gefallen, freue ich mich über einen Kaffee – direkt über PayPal.">
-<meta property="og:image" content="https://tarekfatal.com/kaffee/og/og-kaffee.png">
+<meta property="og:title" content="Muharema Habibovic – Počasti me kahvom">
+<meta property="og:description" content="Kauf mir einen Kaffee · Treat me to a coffee · اشترِ لي فنجان قهوة – direktno putem PayPala.">
+<meta property="og:image" content="https://tarekfatal.com/kaffee/og/og-muharema.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kaffeetasse mit dem Text: Kauf mir einen Kaffee">
-<meta property="og:locale" content="de_DE">
+<meta property="og:image:alt" content="Dallah od mesinga i fildžan kahve – Muharema Habibovic: Počasti me kahvom">
+<meta property="og:locale" content="bs_BA">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15110e" media="(prefers-color-scheme: dark)">
@@ -28,12 +32,13 @@
 </head>
 <body>
 <!--
-  Kaffee-Seite – statisch, ohne Cookies, Tracking oder fremde Quellen.
+  Kaffee-Seite für Muharema Habibovic – statisch, ohne Cookies, Tracking oder fremde Quellen.
+  Sprachen: Bosnisch (Standard), Deutsch, Englisch, Arabisch – Texte stehen in app.js (TEXTE).
+  Sprache per Link wählbar: …/kaffee/?l=bs | ?l=de | ?l=en | ?l=ar
 
   PAYPAL VERKNÜPFEN – nur EINE Stelle ändern:
-  Beim Button mit id="cta" (unten) href="#paypal-vorschau" ersetzen durch deinen PayPal.Me-Link,
-  z. B. href="https://paypal.me/DEINNAME". Die Beträge hängt die Seite selbst an.
-  Solange dort kein PayPal.Me-Link steht, läuft die Seite als Vorschau (Button zeigt nur einen Hinweis).
+  Beim Button mit id="cta" (unten) im href den PayPal.Me-Link eintragen, z. B. href="https://paypal.me/NAME".
+  Die Beträge hängt die Seite selbst an. Ohne gültigen PayPal.Me-Link läuft die Seite als Vorschau.
 -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11.2h1.3a2.4 2.4 0 0 1 0 4.8h-1.6"/><path d="M3 21.2h15"/><path d="M8.6 2.8c-.8.8-.8 1.6 0 2.4s.8 1.6 0 2.4"/><path d="M12.4 2.8c-.8.8-.8 1.6 0 2.4s.8 1.6 0 2.4"/></g></symbol>
@@ -46,38 +51,67 @@
 </svg>
 
 <main class="page" id="main">
-  <p class="demo" id="demo" role="note" hidden><b>Vorschau</b> – PayPal wird verknüpft, sobald der PayPal-Link eingetragen ist.</p>
+  <nav class="langs" id="langs" aria-label="Jezik" data-i18n-aria="langs" hidden>
+    <button type="button" data-lang="bs" aria-pressed="true" aria-label="Bosanski"><span class="full">Bosanski</span><span class="short">BS</span></button>
+    <button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch"><span class="full">Deutsch</span><span class="short">DE</span></button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="full">English</span><span class="short">EN</span></button>
+    <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" lang="ar" dir="rtl"><span class="full">العربية</span><span class="short">ع</span></button>
+  </nav>
+
+  <p class="demo" id="demo" role="note" hidden><b data-i18n="demoLabel">Pregled</b> <span data-i18n="demo">– PayPal će biti povezan čim se unese PayPal link.</span></p>
 
   <header class="intro">
-    <div class="badge" aria-hidden="true"><svg><use href="#i-cup"/></svg></div>
-    <h1>Kauf mir einen Kaffee</h1>
-    <p class="lead">Wenn dir meine Beiträge gefallen, freue ich mich über einen Kaffee. Danke, dass du meine Arbeit unterstützt.</p>
+    <div class="badge" aria-hidden="true">
+      <!-- Dallah gießt Kaffee in den Finjan (eigene SVG-Zeichnung, Animation in style.css) -->
+      <svg class="scene" viewBox="0 0 160 120" focusable="false">
+        <defs><clipPath id="cup-in"><path d="M34 82H66L62.5 96.5Q61.6 100 58 100H42Q38.4 100 37.5 96.5Z"/></clipPath></defs>
+        <path class="saucer" d="M26 103.5Q50 108.5 74 103.5"/>
+        <path class="cup-bg" d="M34 82H66L62.5 96.5Q61.6 100 58 100H42Q38.4 100 37.5 96.5Z"/>
+        <g clip-path="url(#cup-in)"><rect class="coffee" x="30" y="81" width="40" height="22"/></g>
+        <path class="stream" pathLength="100" d="M62 70C58 69.5 53 74 51.5 93"/>
+        <path class="cup" d="M34 82H66L62.5 96.5Q61.6 100 58 100H42Q38.4 100 37.5 96.5Z"/>
+        <path class="band" d="M35.5 88H64.5"/>
+        <g class="steam"><path d="M45 77c-2-2.5 2-4.5 0-7s2-4.5 0-7"/><path d="M53 77c-2-2.5 2-4.5 0-7s2-4.5 0-7"/></g>
+        <g class="pot">
+          <path class="handle" d="M131 68.4C138 66 142.4 70 142.4 77.2C142.4 82 139.5 86 135.6 88.4"/>
+          <path class="spout" d="M104 85.2C93 83.2 88.6 75.6 81.6 66.9L80 67.6C83.6 78.2 91 91.2 104 93.2Z"/>
+          <path class="body" d="M108.8 104L107.3 102.3L108.2 101L108.8 99.6C105 98 104 95 104 93.6C102.8 91 102.6 89.6 102.6 89.6C102.8 86.5 103.6 84.5 105.2 82.2C106.4 80.6 108.4 79.6 110.8 77.6L111.6 76.2L111.2 74.8C110 73 109 71 108.2 69.2C107.4 68 107 67 106.4 65H133.6C133 67 132.6 68 131.8 69.2C131 71 130 73 128.8 74.8L128.4 76.2L129.2 77.6C131.6 79.6 133.6 80.6 134.8 82.2C136.4 84.5 137.2 86.5 137.4 89.6C137.4 89.6 137.2 91 136 93.6C136 95 135 98 131.2 99.6L131.8 101L132.7 102.3L131.2 104Z"/>
+          <path class="ring" d="M111.6 76.2H128.4M108.6 99.6H131.4"/>
+          <path class="lid" d="M106.4 65C108.5 62 111.5 59 114 57.2C116.5 55.4 118.5 53 119 51.4H121C121.5 53 123.5 55.4 126 57.2C128.5 59 131.5 62 133.6 65Z"/>
+          <path class="finial" d="M120 51.4V46.2"/>
+          <circle class="knob" cx="120" cy="45" r="1.9"/>
+        </g>
+      </svg>
+    </div>
+    <p class="who" lang="bs">Muharema Habibovic</p>
+    <p class="tagline" data-i18n="tagline">Kći Bosne a život ispisan pod nebesima arapskog svijeta</p>
+    <h1 data-i18n="h1">Počasti me kahvom</h1>
+    <p class="lead" data-i18n="lead">Ako ti se sviđaju moje objave, obradovat ćeš me jednom kahvom. Hvala ti što podržavaš moj rad.</p>
   </header>
 
   <section class="card" aria-labelledby="pick-h">
     <fieldset>
-      <legend id="pick-h">Welcher Kaffee darf es sein?</legend>
+      <legend id="pick-h" data-i18n="legend">Koja kahva da bude?</legend>
       <div class="options">
-        <label class="opt"><input type="radio" name="kaffee" value="5" checked><span class="tile"><span class="chip cup" aria-hidden="true"><svg focusable="false"><use href="#i-cup"/></svg></span><span class="txt"><span class="n">Ein Kaffee</span></span><span class="p">5&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
-        <label class="opt"><input type="radio" name="kaffee" value="15"><span class="tile"><span class="chip super" aria-hidden="true"><svg focusable="false"><use href="#i-super"/></svg></span><span class="txt"><span class="n">Super-Kaffee</span></span><span class="p">15&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
-        <label class="opt"><input type="radio" name="kaffee" value="25"><span class="tile"><span class="chip mega" aria-hidden="true"><svg focusable="false"><use href="#i-mega"/></svg></span><span class="txt"><span class="n">Mega-Kaffee</span></span><span class="p">25&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
-        <label class="opt"><input type="radio" name="kaffee" value="50"><span class="tile"><span class="chip pot" aria-hidden="true"><svg focusable="false"><use href="#i-pot"/></svg></span><span class="txt"><span class="n">5 Kaffeekannen</span></span><span class="p">50&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
-        <label class="opt"><input type="radio" name="kaffee" value=""><span class="tile"><span class="chip pen" aria-hidden="true"><svg focusable="false"><use href="#i-pen"/></svg></span><span class="txt"><span class="n">Eigener Betrag</span><span class="sub">Du gibst ihn bei PayPal ein</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="5" checked><span class="tile"><span class="chip cup" aria-hidden="true"><svg focusable="false"><use href="#i-cup"/></svg></span><span class="txt"><span class="n" data-i18n="o1">Jedna kahva</span></span><span class="p" data-eur="5">5&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="15"><span class="tile"><span class="chip super" aria-hidden="true"><svg focusable="false"><use href="#i-super"/></svg></span><span class="txt"><span class="n" data-i18n="o2">Super kahva</span></span><span class="p" data-eur="15">15&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="25"><span class="tile"><span class="chip mega" aria-hidden="true"><svg focusable="false"><use href="#i-mega"/></svg></span><span class="txt"><span class="n" data-i18n="o3">Mega kahva</span></span><span class="p" data-eur="25">25&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="50"><span class="tile"><span class="chip pot" aria-hidden="true"><svg focusable="false"><use href="#i-pot"/></svg></span><span class="txt"><span class="n" data-i18n="o4">5 džezvi kahve</span></span><span class="p" data-eur="50">50&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value=""><span class="tile"><span class="chip pen" aria-hidden="true"><svg focusable="false"><use href="#i-pen"/></svg></span><span class="txt"><span class="n" data-i18n="o5">Drugi iznos</span><span class="sub" data-i18n="o5sub">Upisuješ ga na PayPalu</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
       </div>
     </fieldset>
 
-    <a class="btn" id="cta" href="https://paypal.me/TareqFatal" target="_blank" rel="noopener noreferrer" aria-describedby="pay-note"><span>Mit PayPal bezahlen</span><span class="amt" id="cta-amt">5&nbsp;€</span></a>
-    <p class="demo-hint" id="paypal-vorschau" tabindex="-1"><b>Vorschau:</b> In der fertigen Seite öffnet sich hier PayPal mit dem gewählten Betrag.</p>
-    <p class="note" id="pay-note"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span>Du bezahlst direkt bei PayPal (öffnet sich in einem neuen Tab). Diese Seite speichert keine Daten und setzt keine Cookies.</span></p>
+    <a class="btn" id="cta" href="https://paypal.me/TareqFatal" target="_blank" rel="noopener noreferrer" aria-describedby="pay-note"><span data-i18n="cta">Plati putem PayPala</span><span class="amt" id="cta-amt">5&nbsp;€</span></a>
+    <p class="demo-hint" id="paypal-vorschau" tabindex="-1"><b data-i18n="demoLabel">Pregled</b> <span data-i18n="demoHint">Na gotovoj stranici ovdje se otvara PayPal s odabranim iznosom.</span></p>
+    <p class="note" id="pay-note"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span data-i18n="note">Plaćaš direktno na PayPalu (otvara se u novoj kartici). Ova stranica ne čuva nikakve podatke i ne koristi kolačiće.</span></p>
   </section>
 
-  <!-- Dankeschön: erscheint, sobald jemand auf „Mit PayPal bezahlen“ tippt, und bleibt bei der Rückkehr sichtbar (#danke) -->
+  <!-- Dankeschön: erscheint, sobald jemand auf den PayPal-Button tippt, und bleibt bei der Rückkehr sichtbar (#danke) -->
   <section class="card thanks" id="danke" tabindex="-1" aria-labelledby="danke-h">
     <div class="thanks-ic" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
     <h2 id="danke-h" lang="ar" dir="rtl">جزاكم الله خيرًا</h2>
-    <p class="translit">Jazakumullahu khayran</p>
-    <p lang="de">Danke dir von Herzen – möge Allah dich mit Gutem belohnen.</p>
-    <p lang="bs">Hvala ti od srca – Allah te nagradio svakim dobrom.</p>
+    <p class="translit" data-i18n="translit">Džezakumullahu hajren</p>
+    <p class="thx" data-i18n="thx">Hvala ti od srca – Allah te nagradio svakim dobrom.</p>
   </section>
 </main>
 </body>

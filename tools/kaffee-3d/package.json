@@ -1,0 +1,12 @@
+{
+  "name": "kaffee-3d",
+  "private": true,
+  "description": "3D-Dallah der Kaffee-Seite (maintenance/kaffee/dallah3d.js) – Quelle und Build",
+  "scripts": {
+    "build": "esbuild dallah3d.src.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --banner:js=\"/* dallah3d.js – 3D-Dallah der Kaffee-Seite. Gebaut aus tools/kaffee-3d/dallah3d.src.js mit three.js r187 (MIT, siehe LICENSE-three.txt). */\" --outfile=../../maintenance/kaffee/dallah3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

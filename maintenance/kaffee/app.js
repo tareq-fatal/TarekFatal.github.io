@@ -8,7 +8,7 @@
   var TEXTE = {
     bs: {
       langs: 'Jezik', demoLabel: 'Pregled', demo: '– PayPal će biti povezan čim se unese PayPal link.',
-      tagline: 'Kći Bosne a život ispisan pod nebesima arapskog svijeta',
+      tagline: 'Kći Bosne, a život ispisan pod nebesima arapskog svijeta',
       h1: 'Počasti me kahvom',
       lead: 'Ako ti se sviđaju moje objave, obradovat ćeš me jednom kahvom. Hvala ti što podržavaš moj rad.',
       legend: 'Koja kahva da bude?',

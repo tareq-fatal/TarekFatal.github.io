@@ -15,7 +15,18 @@
   if (!base) {
     // Vorschau: kein gültiger PayPal.Me-Link eingetragen → Button zeigt nur den Hinweis
     cta.setAttribute('href', '#paypal-vorschau');
+    cta.removeAttribute('target');
     document.getElementById('demo').hidden = false;
+  } else {
+    // Dankeschön: PayPal öffnet sich im neuen Tab, hier erscheint der Dank.
+    // Die Adresse bekommt #danke – so ist er auch nach Zurück oder Neuladen sichtbar (ohne Speicher, ohne Cookies).
+    var thanks = document.getElementById('danke');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cta.addEventListener('click', function () {
+      thanks.classList.add('show');
+      try { history.replaceState(null, '', '#danke'); } catch (e) { /* ältere Browser: nur anzeigen */ }
+      setTimeout(function () { thanks.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); }, 150);
+    });
   }
 
   function update() {

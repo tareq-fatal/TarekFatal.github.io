@@ -41,6 +41,7 @@
   <symbol id="i-mega" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12.5v9a4.5 4.5 0 0 1-4.5 4.5H8.5A4.5 4.5 0 0 1 4 16z"/><path d="M16.5 9.2h1.4a2.7 2.7 0 0 1 0 5.4h-1.4"/><path d="M7.5 2.2v2.3M10.25 1.8v2.7M13 2.2v2.3"/><path d="M4 10.5h12.5"/></g></symbol>
   <symbol id="i-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2h4"/><path d="M12 3.2v1.8"/><path d="M7.5 6.5h9"/><path d="M8.2 6.5 6.6 18.6A2 2 0 0 0 8.6 20.8h6.8a2 2 0 0 0 2-2.2L15.8 6.5"/><path d="M7.3 10.2 4.2 8.1"/><path d="M16.3 9.2h1.5a2.2 2.2 0 0 1 2.2 2.2v3.2a2.2 2.2 0 0 1-2.2 2.2h-1"/></g></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
 </svg>
 
@@ -65,9 +66,18 @@
       </div>
     </fieldset>
 
-    <a class="btn" id="cta" href="#paypal-vorschau" rel="noreferrer" aria-describedby="pay-note"><span>Mit PayPal bezahlen</span><span class="amt" id="cta-amt">5&nbsp;€</span></a>
+    <a class="btn" id="cta" href="https://paypal.me/TareqFatal" target="_blank" rel="noopener noreferrer" aria-describedby="pay-note"><span>Mit PayPal bezahlen</span><span class="amt" id="cta-amt">5&nbsp;€</span></a>
     <p class="demo-hint" id="paypal-vorschau" tabindex="-1"><b>Vorschau:</b> In der fertigen Seite öffnet sich hier PayPal mit dem gewählten Betrag.</p>
-    <p class="note" id="pay-note"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span>Du bezahlst direkt bei PayPal. Diese Seite speichert keine Daten und setzt keine Cookies.</span></p>
+    <p class="note" id="pay-note"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span>Du bezahlst direkt bei PayPal (öffnet sich in einem neuen Tab). Diese Seite speichert keine Daten und setzt keine Cookies.</span></p>
+  </section>
+
+  <!-- Dankeschön: erscheint, sobald jemand auf „Mit PayPal bezahlen“ tippt, und bleibt bei der Rückkehr sichtbar (#danke) -->
+  <section class="card thanks" id="danke" tabindex="-1" aria-labelledby="danke-h">
+    <div class="thanks-ic" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+    <h2 id="danke-h" lang="ar" dir="rtl">جزاكم الله خيرًا</h2>
+    <p class="translit">Jazakumullahu khayran</p>
+    <p lang="de">Danke dir von Herzen – möge Allah dich mit Gutem belohnen.</p>
+    <p lang="bs">Hvala ti od srca – Allah te nagradio svakim dobrom.</p>
   </section>
 </main>
 </body>

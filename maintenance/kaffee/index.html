@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Kauf mir einen Kaffee</title>
+<meta name="description" content="Wenn dir meine Beiträge gefallen, freue ich mich über einen Kaffee – direkt über PayPal.">
+<link rel="canonical" href="https://tarekfatal.com/kaffee/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tarekfatal.com/kaffee/">
+<meta property="og:title" content="Kauf mir einen Kaffee">
+<meta property="og:description" content="Wenn dir meine Beiträge gefallen, freue ich mich über einen Kaffee – direkt über PayPal.">
+<meta property="og:image" content="https://tarekfatal.com/kaffee/og/og-kaffee.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaffeetasse mit dem Text: Kauf mir einen Kaffee">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<!--
+  Kaffee-Seite – statisch, ohne Cookies, Tracking oder fremde Quellen.
+
+  PAYPAL VERKNÜPFEN – nur EINE Stelle ändern:
+  Beim Button mit id="cta" (unten) href="#paypal-vorschau" ersetzen durch deinen PayPal.Me-Link,
+  z. B. href="https://paypal.me/DEINNAME". Die Beträge hängt die Seite selbst an.
+  Solange dort kein PayPal.Me-Link steht, läuft die Seite als Vorschau (Button zeigt nur einen Hinweis).
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11.2h1.3a2.4 2.4 0 0 1 0 4.8h-1.6"/><path d="M3 21.2h15"/><path d="M8.6 2.8c-.8.8-.8 1.6 0 2.4s.8 1.6 0 2.4"/><path d="M12.4 2.8c-.8.8-.8 1.6 0 2.4s.8 1.6 0 2.4"/></g></symbol>
+  <symbol id="i-super" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5h11v3.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M14.5 12h1.2a2.2 2.2 0 0 1 0 4.4h-1.4"/><path d="M2.5 21.2h13"/><path d="M7.4 4.6c-.7.7-.7 1.4 0 2.1s.7 1.4 0 2.1"/><path d="M10.6 4.6c-.7.7-.7 1.4 0 2.1s.7 1.4 0 2.1"/><path d="M18.5 2.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12.5v9a4.5 4.5 0 0 1-4.5 4.5H8.5A4.5 4.5 0 0 1 4 16z"/><path d="M16.5 9.2h1.4a2.7 2.7 0 0 1 0 5.4h-1.4"/><path d="M7.5 2.2v2.3M10.25 1.8v2.7M13 2.2v2.3"/><path d="M4 10.5h12.5"/></g></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2h4"/><path d="M12 3.2v1.8"/><path d="M7.5 6.5h9"/><path d="M8.2 6.5 6.6 18.6A2 2 0 0 0 8.6 20.8h6.8a2 2 0 0 0 2-2.2L15.8 6.5"/><path d="M7.3 10.2 4.2 8.1"/><path d="M16.3 9.2h1.5a2.2 2.2 0 0 1 2.2 2.2v3.2a2.2 2.2 0 0 1-2.2 2.2h-1"/></g></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+</svg>
+
+<main class="page" id="main">
+  <p class="demo" id="demo" role="note" hidden><b>Vorschau</b> – PayPal wird verknüpft, sobald der PayPal-Link eingetragen ist.</p>
+
+  <header class="intro">
+    <div class="badge" aria-hidden="true"><svg><use href="#i-cup"/></svg></div>
+    <h1>Kauf mir einen Kaffee</h1>
+    <p class="lead">Wenn dir meine Beiträge gefallen, freue ich mich über einen Kaffee. Danke, dass du meine Arbeit unterstützt.</p>
+  </header>
+
+  <section class="card" aria-labelledby="pick-h">
+    <fieldset>
+      <legend id="pick-h">Welcher Kaffee darf es sein?</legend>
+      <div class="options">
+        <label class="opt"><input type="radio" name="kaffee" value="5" checked><span class="tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cup"/></svg><span class="txt"><span class="n">Ein Kaffee</span></span><span class="p">5&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="15"><span class="tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-super"/></svg><span class="txt"><span class="n">Super-Kaffee</span></span><span class="p">15&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="25"><span class="tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mega"/></svg><span class="txt"><span class="n">Mega-Kaffee</span></span><span class="p">25&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value="50"><span class="tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pot"/></svg><span class="txt"><span class="n">5 Kaffeekannen</span></span><span class="p">50&nbsp;€</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+        <label class="opt"><input type="radio" name="kaffee" value=""><span class="tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg><span class="txt"><span class="n">Eigener Betrag</span><span class="sub">Du gibst ihn bei PayPal ein</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></span></label>
+      </div>
+    </fieldset>
+
+    <a class="btn" id="cta" href="#paypal-vorschau" rel="noreferrer" aria-describedby="pay-note"><span>Mit PayPal bezahlen</span><span class="amt" id="cta-amt">5&nbsp;€</span></a>
+    <p class="demo-hint" id="paypal-vorschau" tabindex="-1"><b>Vorschau:</b> In der fertigen Seite öffnet sich hier PayPal mit dem gewählten Betrag.</p>
+    <p class="note" id="pay-note"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span>Du bezahlst direkt bei PayPal. Diese Seite speichert keine Daten und setzt keine Cookies.</span></p>
+  </section>
+</main>
+</body>
+</html>

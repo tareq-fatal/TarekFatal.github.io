@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Vorübergehend: Es wird nur die schlichte Platzhalterseite aus maintenance/ veröffentlicht.
+# Veröffentlicht wird der Ordner maintenance/: die persönliche Webseite (index.html) und die Kaffee-Seite (/kaffee/).
 # Der frühere Build (src/build.mjs) ist deaktiviert und wird nicht ausgeliefert.
 
 on:

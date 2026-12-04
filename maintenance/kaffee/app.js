@@ -1,6 +1,8 @@
 /* Kaffee-Seite für Muharema Habibovic.
    Sprache (BS/DE/EN/AR, automatisch nach Handy-Sprache, per Tipp oder ?l=…), gewählter Kaffee → PayPal.Me-Link
    mit Betrag, Dankeschön, Dallah-Animation. Nur eigene Dateien, keine Cookies, kein Speicher, kein Tracking.
+   Fremde Anhängsel am Link (fbclid von Facebook, utm_… usw.) werden aus der Adresszeile entfernt.
+   Kurzadressen wie /kahva/ (eigene index.html, erzeugt mit tools/kaffee-alias) legen ihre Sprache per <html data-lang> fest.
    Alle Texte werden ausschließlich per textContent gesetzt (kein HTML aus Daten). */
 (function () {
   'use strict';
@@ -64,16 +66,30 @@
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = 'bs';
   var each = function (sel, fn) { var els = document.querySelectorAll(sel); for (var i = 0; i < els.length; i++) fn(els[i]); };
+  // Ordner dieser Datei: von hier kommt dallah3d.js – auch wenn die Seite unter einer Kurzadresse (z. B. /kahva/) läuft
+  var here = document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, '') : '';
+  // Feste Sprache einer Kurzadresse (<html data-lang="bs">); auf /kaffee/ leer
+  var fixed = root.getAttribute('data-lang') || '';
+  if (!/^(bs|de|en|ar)$/.test(fixed)) fixed = '';
 
   // PayPal.Me-Link steht nur im href des Buttons. Erlaubt: paypal.me/NAME, www.paypal.me/NAME, paypal.com/paypalme/NAME
   var m = /^(?:https?:\/\/)?(?:www\.)?(?:paypal\.me|paypal\.com\/paypalme)\/([A-Za-z0-9._-]{1,64})\/?$/i
     .exec((cta.getAttribute('href') || '').trim());
   var base = m ? 'https://paypal.me/' + m[1] : '';
 
-  // Sprache: ?l=… > Handy-Sprache > Englisch
-  function pickLang() {
+  // Sprachwahl aus der Adresse (?l=…) und die Adresse dieser Seite zu einer Sprache –
+  // ohne ?l=…, wenn es ohnehin die feste Sprache der Kurzadresse ist
+  function urlLang() {
     var q = /[?&]l=(bs|de|en|ar)(?:&|$)/.exec(location.search);
-    if (q) return q[1];
+    return q ? q[1] : '';
+  }
+  function addr(l) { return location.pathname + (l && l !== fixed ? '?l=' + l : '') + location.hash; }
+
+  // Sprache: ?l=… > feste Sprache der Kurzadresse > Handy-Sprache > Englisch
+  function pickLang() {
+    var q = urlLang();
+    if (q) return q;
+    if (fixed) return fixed;
     var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < prefs.length; i++) {
       var p = String(prefs[i]).toLowerCase().slice(0, 2);
@@ -137,7 +153,7 @@
     badge.addEventListener('dallah3d-fail', fallback);
     badge.classList.add('wait'); // Teller bleibt leer, bis das 3D-Bild da ist oder die Zeichnung einspringt
     var s = document.createElement('script');
-    s.src = 'dallah3d.js';
+    s.src = here + 'dallah3d.js';
     s.async = true;
     s.onerror = fallback;
     document.head.appendChild(s);
@@ -146,13 +162,20 @@
 
   // Start
   apply(pickLang());
+  // Adresszeile aufräumen: Es bleibt nur die eigene Sprachwahl. Alles Fremde (z. B. das fbclid=…, das Facebook an
+  // jeden angetippten Link hängt) fällt weg, damit ein aus der Adresszeile kopierter Link kurz und sauber ist.
+  (function () {
+    var clean = addr(urlLang());
+    if (clean === location.pathname + location.search + location.hash) return;
+    try { history.replaceState(history.state, '', clean); } catch (e) { /* Adresse bleibt, die Seite läuft trotzdem */ }
+  })();
   document.getElementById('langs').hidden = false;
   each('#langs button', function (b) {
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang');
       if (!TEXTE[l]) return;
       apply(l);
-      try { history.replaceState(null, '', location.pathname + '?l=' + l + location.hash); } catch (e) { /* egal */ }
+      try { history.replaceState(null, '', addr(l)); } catch (e) { /* egal */ }
     });
   });
   var radios = document.querySelectorAll('input[name="kaffee"]');

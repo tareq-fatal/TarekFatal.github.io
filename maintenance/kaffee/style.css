@@ -161,7 +161,7 @@ svg{display:block}
 @keyframes steam-in{0%,82%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 @keyframes steam-float{0%,100%{opacity:1;transform:none}50%{opacity:.5;transform:translateY(-2px)}}
 
-.who{margin:0;font-weight:600;font-size:1.125rem;line-height:1.35;color:var(--accent)}
+.who{margin:0;font-weight:600;font-size:clamp(1.5rem,1.2rem + 1.4vw,1.75rem);line-height:1.25;letter-spacing:-.01em;color:var(--accent);text-wrap:balance}
 .tagline{margin:4px auto 12px;max-width:34ch;color:var(--muted);font-size:.9375rem;line-height:1.45;font-style:italic;text-wrap:balance}
 .orn{width:120px;margin:0 auto 12px}.orn svg{width:120px;height:20px}
 .orn-end{margin:32px auto 0}

@@ -135,7 +135,7 @@
     };
     badge.addEventListener('dallah3d-ready', function () { done = true; badge.classList.remove('wait'); });
     badge.addEventListener('dallah3d-fail', fallback);
-    if (!calm) badge.classList.add('wait');
+    badge.classList.add('wait'); // Teller bleibt leer, bis das 3D-Bild da ist oder die Zeichnung einspringt
     var s = document.createElement('script');
     s.src = 'dallah3d.js';
     s.async = true;

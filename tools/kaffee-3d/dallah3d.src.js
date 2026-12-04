@@ -89,7 +89,7 @@ function start(stage) {
   const canvas = document.createElement('canvas');
   canvas.className = 'scene3d';
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3)); // kleine Bühne (224×168): auch 3-fach scharf ist günstig
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = NeutralToneMapping;
 
@@ -268,9 +268,10 @@ function start(stage) {
   }
   theme();
 
-  const camera = new PerspectiveCamera(29.5, 4 / 3, 1, 400);
-  camera.position.set(2.4, 34.6, 70);
-  camera.lookAt(2.4, 14.8, 0);
+  // Ausschnitt so gewählt, dass Tasse und Dallah zu jedem Zeitpunkt (auch beim Gießen) ganz auf dem runden Teller bleiben
+  const camera = new PerspectiveCamera(33.3, 4 / 3, 1, 400);
+  camera.position.set(-3.2, 34, 70);
+  camera.lookAt(-3.2, 14.2, 0);
 
   /* ---------- Ablauf (Sekunden) ---------- */
   const END = 11;

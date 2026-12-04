@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://tarekfatal.com/kaffee/">
 <meta property="og:title" content="Muharema Habibovic – Počasti me kahvom">
 <meta property="og:description" content="Ako ti se sviđaju moje objave, počasti me kahvom – direktno putem PayPala. Kauf mir einen Kaffee · Treat me to a coffee · اشترِ لي فنجان قهوة">
-<meta property="og:image" content="https://tarekfatal.com/kaffee/og/og-muharema-3.jpg">
+<meta property="og:image" content="https://tarekfatal.com/kaffee/og/og-muharema-4.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,15 +55,44 @@
 <!-- Hintergrund: links Bosnien (Stari Most, Minarett, Zypressen, Neretva), rechts die arabische Welt (Dünen, Palmen, Oase).
      Der Fluss wird zur Oase – wie ihr Motto. Farben kommen aus style.css (hell: Morgen, dunkel: Nacht mit Mondsichel). -->
 <div class="scenery" aria-hidden="true">
+  <!-- Ebene 1: Himmel, Schein, Vögel (Tag) bzw. Sterne und Mondsichel (Nacht) -->
   <svg viewBox="-400 0 1600 320" preserveAspectRatio="xMidYMax slice" focusable="false">
     <defs>
       <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1"><stop class="sc-sky-a" offset="0"/><stop class="sc-sky-b" offset=".6"/><stop class="sc-sky-c" offset="1"/></linearGradient>
-      <radialGradient id="sc-glow" cx="400" cy="184" r="240" gradientUnits="userSpaceOnUse"><stop class="sc-glow-a" offset="0"/><stop class="sc-glow-b" offset="1"/></radialGradient>
+      <radialGradient id="sc-glow" cx="400" cy="184" r="184" gradientUnits="userSpaceOnUse"><stop class="sc-glow-a" offset="0"/><stop class="sc-glow-b" offset="1"/></radialGradient>
+      <radialGradient id="sc-halog" cx="510" cy="104" r="34" gradientUnits="userSpaceOnUse"><stop class="sc-halo-a" offset="0"/><stop class="sc-halo-b" offset="1"/></radialGradient>
+      <mask id="sc-cres" maskUnits="userSpaceOnUse" x="492" y="82" width="44" height="44"><rect x="492" y="82" width="44" height="44" fill="#fff"/><circle cx="519" cy="99" r="11.5" fill="#000"/></mask>
+    </defs>
+    <rect class="sc-sky" x="-400" y="0" width="1600" height="320"/>
+    <circle class="sc-glow" cx="400" cy="184" r="184"/>
+    <path class="sc-birds" d="M250 88q3.5-4.5 7 0q3.5-4.5 7 0M272 97q3-4 6 0q3-4 6 0M604 66q3.5-4.5 7 0q3.5-4.5 7 0M84 92q3-4 6 0q3-4 6 0M880 78q3.5-4.5 7 0q3.5-4.5 7 0"/>
+    <g class="sc-night">
+      <g class="sc-star"><circle cx="214" cy="150" r=".9"/><circle cx="604" cy="70" r="1.2"/><circle cx="-180" cy="112" r="1"/><circle cx="-260" cy="44" r="1.1"/><circle cx="880" cy="96" r=".9"/><circle cx="1090" cy="120" r="1"/><circle cx="1150" cy="70" r="1.2"/><circle cx="330" cy="40" r="1"/><circle cx="470" cy="34" r="1.1"/><circle cx="160" cy="126" r=".9"/></g>
+      <circle class="sc-halo" cx="510" cy="104" r="34"/>
+      <circle class="sc-moon" cx="512" cy="104" r="13" mask="url(#sc-cres)"/>
+    </g>
+  </svg>
+  <!-- Funkelnde Sterne (nur nachts): einzelne Punkte, damit das Funkeln nichts neu zeichnen muss -->
+  <i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i><i class="sc-tw"></i>
+  <!-- Ebene 2: Wolken (nur tags) – die ganze Ebene zieht langsam, hinter Minarett und Palmen -->
+  <svg class="sc-cl" viewBox="-400 0 1600 320" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs><g id="sc-cloud"><circle cx="-18" cy="2" r="11"/><circle cx="-2" cy="-6" r="15"/><circle cx="16" cy="-1" r="12"/><circle cx="30" cy="5" r="8"/><rect x="-26" y="1" width="62" height="13" rx="6.5"/></g></defs>
+    <g class="sc-clouds">
+      <use href="#sc-cloud" transform="translate(236 120)"/>
+      <use href="#sc-cloud" transform="translate(522 106) scale(.75)"/>
+      <use href="#sc-cloud" transform="translate(-40 96) scale(1.2)"/>
+      <use href="#sc-cloud" transform="translate(110 54) scale(.9)"/>
+      <use href="#sc-cloud" transform="translate(760 56) scale(1.1)"/>
+      <use href="#sc-cloud" transform="translate(1010 112) scale(.9)"/>
+    </g>
+  </svg>
+  <!-- Ebene 3: Landschaft -->
+  <svg viewBox="-400 0 1600 320" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
       <linearGradient id="sc-water" x1="-400" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop class="sc-water-a" offset="0"/><stop class="sc-water-b" offset=".5"/><stop class="sc-water-c" offset="1"/></linearGradient>
       <linearGradient id="sc-bankg" x1="-400" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop class="sc-bank-a" offset=".46"/><stop class="sc-bank-b" offset=".54"/></linearGradient>
-      <linearGradient id="sc-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".82" stop-color="#fff"/><stop offset=".94" stop-color="#000"/></linearGradient>
-      <mask id="sc-mask" maskUnits="userSpaceOnUse" x="-400" y="0" width="1600" height="320"><rect x="-400" y="0" width="1600" height="320" fill="url(#sc-fade)"/></mask>
-      <mask id="sc-cres" maskUnits="userSpaceOnUse" x="540" y="76" width="44" height="44"><rect x="540" y="76" width="44" height="44" fill="#fff"/><circle cx="567" cy="93" r="11.5" fill="#000"/></mask>
+      <linearGradient id="sc-reflg" x1="0" y1="264" x2="0" y2="273" gradientUnits="userSpaceOnUse"><stop class="sc-refl-a" offset="0"/><stop class="sc-refl-b" offset="1"/></linearGradient>
+      <linearGradient id="sc-hazeg" x1="0" y1="168" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop class="sc-haze-a" offset="0"/><stop class="sc-haze-b" offset="1"/></linearGradient>
       <g id="sc-crown">
         <path class="sc-frond1" d="M0 0C-20-10-42-4-58 16C-40 4-20 0 0 4Z"/>
         <path class="sc-frond2" d="M0 0C-14-20-34-28-52-24C-32-18-16-10-2 3Z"/>
@@ -74,52 +103,37 @@
         <path class="sc-frond2" d="M0 0C14 10 24 24 26 40C16 26 8 14 0 4Z"/>
         <circle class="sc-nut" cx="-3" cy="6" r="2.6"/><circle class="sc-nut" cx="3" cy="7" r="2.6"/><circle class="sc-nut" cx="0" cy="10" r="2.4"/>
       </g>
-      <g id="sc-cloud"><circle cx="-18" cy="2" r="11"/><circle cx="-2" cy="-6" r="15"/><circle cx="16" cy="-1" r="12"/><circle cx="30" cy="5" r="8"/><rect x="-26" y="1" width="62" height="13" rx="6.5"/></g>
     </defs>
-    <g mask="url(#sc-mask)">
-      <rect class="sc-sky" x="-400" y="0" width="1600" height="320"/>
-      <circle class="sc-glow" cx="400" cy="184" r="240"/>
-      <g class="sc-clouds">
-        <use href="#sc-cloud" transform="translate(236 120)"/>
-        <use href="#sc-cloud" transform="translate(566 98) scale(.8)"/>
-        <use href="#sc-cloud" transform="translate(-40 96) scale(1.2)"/>
-        <use href="#sc-cloud" transform="translate(110 54) scale(.9)"/>
-        <use href="#sc-cloud" transform="translate(760 56) scale(1.1)"/>
-        <use href="#sc-cloud" transform="translate(1010 112) scale(.9)"/>
-      </g>
-      <g class="sc-night">
-        <g class="sc-star"><circle cx="222" cy="96" r="1.3"/><circle cx="262" cy="134" r="1"/><circle cx="214" cy="150" r=".9"/><circle cx="586" cy="140" r="1.1"/><circle cx="530" cy="112" r=".9"/><circle cx="604" cy="70" r="1.2"/><circle cx="118" cy="40" r="1.2"/><circle cx="40" cy="96" r=".9"/><circle cx="-70" cy="60" r="1.3"/><circle cx="-180" cy="112" r="1"/><circle cx="-260" cy="44" r="1.1"/><circle cx="700" cy="120" r="1"/><circle cx="780" cy="48" r="1.3"/><circle cx="880" cy="96" r=".9"/><circle cx="980" cy="40" r="1.2"/><circle cx="1090" cy="120" r="1"/><circle cx="1150" cy="70" r="1.2"/><circle cx="330" cy="40" r="1"/><circle cx="470" cy="34" r="1.1"/><circle cx="160" cy="126" r=".9"/></g>
-        <circle class="sc-moon" cx="560" cy="98" r="13" mask="url(#sc-cres)"/>
-      </g>
+    <path class="sc-far" d="M-400 200Q-340 150-290 172Q-240 128-180 164Q-130 136-80 168Q-20 120 40 162Q90 138 140 166Q200 126 250 162Q300 146 340 180Q380 200 420 210V320H-400Z"/>
+    <path class="sc-mtn" d="M-400 214Q-360 170-320 186Q-280 150-236 176Q-200 140-150 172Q-110 150-70 178Q-30 146 16 174Q60 152 100 180Q140 150 186 176Q230 146 270 178Q310 160 350 196Q390 214 430 222V320H-400Z"/>
+    <path class="sc-dune1" d="M370 226C440 204 520 206 590 218C660 230 720 204 800 208C880 212 960 226 1040 218C1110 211 1160 214 1200 218V320H370Z"/>
+    <rect class="sc-haze" x="-400" y="168" width="1600" height="82"/>
+    <path class="sc-hill1" d="M-400 236C-330 214-250 220-190 232C-130 244-70 222-10 226C50 230 100 244 150 238C200 232 240 216 290 222C330 227 360 240 400 246L430 248V320H-400Z"/>
 
-      <path class="sc-mtn" d="M-400 214Q-360 170-320 186Q-280 150-236 176Q-200 140-150 172Q-110 150-70 178Q-30 146 16 174Q60 152 100 180Q140 150 186 176Q230 146 270 178Q310 160 350 196Q390 214 430 222V320H-400Z"/>
-      <path class="sc-dune1" d="M370 226C440 204 520 206 590 218C660 230 720 204 800 208C880 212 960 226 1040 218C1110 211 1160 214 1200 218V320H370Z"/>
-      <path class="sc-hill1" d="M-400 236C-330 214-250 220-190 232C-130 244-70 222-10 226C50 230 100 244 150 238C200 232 240 216 290 222C330 227 360 240 400 246L430 248V320H-400Z"/>
-
-      <g class="sc-town">
+    <g class="sc-town">
         <path class="sc-cypress" d="M212 232C206 216 208 196 212 184C216 196 218 216 212 232Z"/>
         <path class="sc-cypress" d="M226 230C221 216 222 202 226 192C230 202 231 216 226 230Z"/>
         <path class="sc-cypress" d="M70 236C64 220 66 200 70 188C74 200 76 220 70 236Z"/>
         <path class="sc-cypress" d="M-120 240C-126 224-124 206-120 194C-116 206-114 224-120 240Z"/>
-        <rect class="sc-wall" x="236" y="214" width="18" height="12"/><path class="sc-roof" d="M233 214L245 205L257 214Z"/>
-        <rect class="sc-wall" x="256" y="218" width="14" height="12"/><path class="sc-roof" d="M253 218L263 210L273 218Z"/>
+        <g class="sc-h1"><rect class="sc-wall" x="222" y="214" width="18" height="12"/><path class="sc-roof" d="M219 214L231 205L243 214Z"/></g>
+        <g class="sc-h2"><rect class="sc-wall" x="242" y="218" width="14" height="12"/><path class="sc-roof" d="M239 218L249 210L259 218Z"/></g>
         <rect class="sc-wall" x="120" y="226" width="20" height="12"/><path class="sc-roof" d="M117 226L130 216L143 226Z"/>
         <rect class="sc-wall" x="146" y="222" width="16" height="12"/><path class="sc-roof" d="M143 222L154 213L165 222Z"/>
         <rect class="sc-wall" x="-40" y="224" width="18" height="12"/><path class="sc-roof" d="M-43 224L-31 215L-19 224Z"/>
-        <rect class="sc-wall" x="272" y="210" width="28" height="16"/>
-        <path class="sc-dome" d="M275 210A11 11 0 0 1 297 210Z"/>
-        <path class="sc-cone" d="M285.4 199H286.6V193H285.4Z"/>
-        <rect class="sc-minaret" x="302" y="150" width="6" height="76"/>
-        <rect class="sc-minaret" x="300" y="170.5" width="10" height="3.5" rx="1"/>
-        <path class="sc-cone" d="M301.6 150L305 125L308.4 150Z"/>
-        <path class="sc-cone" d="M304.5 125H305.5V118H304.5Z"/>
+        <rect class="sc-wall" x="258" y="210" width="28" height="16"/>
+        <path class="sc-dome" d="M261 210A11 11 0 0 1 283 210Z"/>
+        <path class="sc-cone" d="M271.4 199H272.6V193H271.4Z"/>
+        <rect class="sc-minaret" x="288" y="150" width="6" height="76"/>
+        <rect class="sc-minaret" x="286" y="170.5" width="10" height="3.5" rx="1"/>
+        <path class="sc-cone" d="M287.6 150L291 125L294.4 150Z"/>
+        <path class="sc-cone" d="M290.5 125H291.5V118H290.5Z"/>
         <rect class="sc-minaret" x="18" y="196" width="5" height="40"/>
         <path class="sc-cone" d="M17.6 196L20.5 180L23.4 196Z"/>
       </g>
 
-      <path class="sc-dune2" d="M410 244C480 228 540 232 600 240C680 250 740 232 820 236C900 240 980 250 1060 244C1120 239 1170 242 1200 244V320H410Z"/>
+    <path class="sc-dune2" d="M410 244C480 228 540 232 600 240C680 250 740 232 820 236C900 240 980 250 1060 244C1120 239 1170 242 1200 244V320H410Z"/>
 
-      <g class="sc-palms">
+    <g class="sc-palms">
         <path class="sc-trunk" stroke-width="4.2" d="M800 248C802 226 806 204 812 186"/><use href="#sc-crown" transform="translate(812 186) scale(.7)"/>
         <path class="sc-trunk" stroke-width="5" d="M1000 246C998 220 994 196 990 172"/><use href="#sc-crown" transform="translate(990 172) scale(.85)"/>
         <path class="sc-trunk" stroke-width="5.2" d="M690 252C694 222 700 196 708 170"/><use href="#sc-crown" transform="translate(708 170) scale(.9)"/>
@@ -127,18 +141,23 @@
         <path class="sc-trunk" stroke-width="6" d="M528 262C530 226 536 186 546 150"/><path class="sc-rings" stroke-width="6" d="M528 262C530 226 536 186 546 150"/><use href="#sc-crown" transform="translate(546 150)"/>
       </g>
 
-      <path class="sc-water" d="M-400 250C-250 244-100 254 40 250C160 246 260 256 360 252C440 249 470 240 520 238C580 236 630 242 644 250C700 254 760 248 820 250C960 255 1080 247 1200 250V274H-400Z"/>
-      <g class="sc-spark"><path d="M498 248H512M540 256H558M586 246H596M120 258H134M-60 256H-44M300 262H312M760 256H772"/></g>
-
-      <g class="sc-bridge">
-        <rect class="sc-stone" x="206" y="232" width="14" height="32"/><path class="sc-roof" d="M204 232L213 223L222 232Z"/>
-        <rect class="sc-stone" x="316" y="236" width="13" height="28"/><path class="sc-roof" d="M314 236L322.5 228L331 236Z"/>
-        <path class="sc-stone" d="M218 262Q268 214 318 262H309Q268 232 227 262Z"/>
-        <path class="sc-arch" d="M227 262Q268 232 309 262"/>
-      </g>
-
-      <path class="sc-bank" d="M-400 270C-300 262-180 266-60 264C60 262 160 270 260 266C330 263 380 268 420 270C500 264 560 262 660 266C800 272 1000 262 1200 268V320H-400Z"/>
+    <path class="sc-water" d="M-400 250C-250 244-100 254 40 250C160 246 260 256 360 252C440 249 470 240 520 238C580 236 630 242 644 250C700 254 760 248 820 250C960 255 1080 247 1200 250V274H-400Z"/>
+    <path class="sc-shore" d="M-400 250C-250 244-100 254 40 250C160 246 260 256 360 252C440 249 470 240 520 238C580 236 630 242 644 250C700 254 760 248 820 250C960 255 1080 247 1200 250"/>
+    <g class="sc-bridge">
+      <ellipse class="sc-shade" cx="265" cy="267.5" rx="30" ry="3.2"/>
+      <path class="sc-refl" d="M214 264h13v9h-13zM303 264h13v9h-13z"/>
     </g>
+    <g class="sc-spark"><path d="M498 248H512M540 256H558M586 246H596M120 258H134M-60 256H-44M760 256H772"/></g>
+
+    <!-- Stari Most: spitzer Buckelbogen zwischen zwei Türmen -->
+    <g class="sc-bridge">
+      <rect class="sc-stone" x="214" y="240" width="13" height="24"/><path class="sc-roof" d="M212 240L220.5 232.5L229 240Z"/>
+      <rect class="sc-stone" x="303" y="241" width="13" height="23"/><path class="sc-roof" d="M301 241L309.5 234L318 241Z"/>
+      <path class="sc-stone" d="M220 257Q243.5 244 265 237Q286.5 244 310 257V264H295Q265 222 235 264H220Z"/>
+      <path class="sc-arch" d="M235 264Q265 222 295 264"/>
+    </g>
+
+    <path class="sc-bank" d="M-400 270C-300 262-180 266-60 264C40 262 130 266 220 270.5C280 273.5 360 274.5 420 270C500 264 560 262 660 266C800 272 1000 262 1200 268V320H-400Z"/>
   </svg>
 </div>
 
@@ -155,7 +174,7 @@
   <header class="intro">
     <div class="badge" aria-hidden="true">
       <!-- Dallah gießt Kaffee in den Finjan (eigene SVG-Zeichnung, Animation in style.css) -->
-      <svg class="scene" viewBox="0 0 160 120" focusable="false">
+      <svg class="scene" viewBox="-20.8 -11 200 150" focusable="false">
         <defs><clipPath id="cup-in"><path d="M34 82H66L62.5 96.5Q61.6 100 58 100H42Q38.4 100 37.5 96.5Z"/></clipPath></defs>
         <path class="saucer" d="M26 103.5Q50 108.5 74 103.5"/>
         <path class="cup-bg" d="M34 82H66L62.5 96.5Q61.6 100 58 100H42Q38.4 100 37.5 96.5Z"/>
@@ -177,6 +196,7 @@
     </div>
     <p class="who" lang="bs">Muharema Habibovic</p>
     <p class="tagline" data-i18n="tagline">Kći Bosne, a život ispisan pod nebesima arapskog svijeta</p>
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 120 20" focusable="false"><path class="orn-l" d="M16 10H46M74 10H104"/><circle class="orn-d" cx="12" cy="10" r="1.4"/><circle class="orn-d" cx="108" cy="10" r="1.4"/><path class="orn-s" d="M55.4 5.4h9.2v9.2h-9.2zM60 3.5L66.5 10L60 16.5L53.5 10Z"/></svg></div>
     <h1 data-i18n="h1">Počasti me kahvom</h1>
     <p class="lead" data-i18n="lead">Ako ti se sviđaju moje objave, obradovat ćeš me jednom kahvom. Hvala ti što podržavaš moj rad.</p>
   </header>
@@ -205,6 +225,8 @@
     <p class="translit" data-i18n="translit">Džezakumullahu hajren</p>
     <p class="thx" data-i18n="thx">Hvala ti od srca – Allah te nagradio svakim dobrom.</p>
   </section>
+
+  <div class="orn orn-end" aria-hidden="true"><svg viewBox="0 0 120 20" focusable="false"><path class="orn-l" d="M16 10H46M74 10H104"/><circle class="orn-d" cx="12" cy="10" r="1.4"/><circle class="orn-d" cx="108" cy="10" r="1.4"/><path class="orn-s" d="M55.4 5.4h9.2v9.2h-9.2zM60 3.5L66.5 10L60 16.5L53.5 10Z"/></svg></div>
 </main>
 </body>
 </html>

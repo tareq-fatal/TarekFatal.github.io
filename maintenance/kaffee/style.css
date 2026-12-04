@@ -26,15 +26,49 @@
   --ok-bg:#ffb020;--ok-fg:#2b1700;
   --cup-bg:#3d2414;--cup:#fdba74;--super-bg:#3d1a2c;--super:#f9a8d4;--mega-bg:#12322e;--mega:#5eead4;
   --pot-bg:#112d3d;--pot:#7dd3fc;--pen-bg:#3a3010;--pen:#fde047;--heart-bg:#3d1a2c;--heart:#f9a8d4;
-  --badge-bg:linear-gradient(140deg,#2a2019 0%,#3d2a16 100%);
+  --badge-bg:radial-gradient(circle at 50% 36%,#4d3a21 0%,#30251b 66%,#281e17 100%);
   --brass:#fcd34d;--brass-fill:#5c4512;--finjan:#ffb37a;--finjan-bg:#2a2019;--band:#5eead4;--coffee:#d39463;--steam:#cdbba9;
   --glow:radial-gradient(760px 380px at 12% -160px,rgba(255,176,32,.16) 0%,transparent 70%),radial-gradient(700px 360px at 92% -140px,rgba(244,114,182,.12) 0%,transparent 70%);
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.35);
   color-scheme:dark}}
 html[lang="ar"]{--font:"Plex Arabic","Plex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 
+/* Hintergrund-Landschaft (Inline-SVG in index.html): links Bosnien, rechts Oase; hell = Morgen, dunkel = Nacht */
+:root{
+  --sky-a:#cde8f6;--sky-b:#ffe9d4;--sky-c:#fff4e6;--glow-a:rgba(255,248,228,.95);--glow-b:rgba(255,248,228,0);
+  --sc-cloud:#fff;--sc-mtn:#b4dbcb;--sc-hill1:#86c69f;--sc-bank1:#6cb78a;--sc-cypress:#2f7d57;
+  --sc-wall:#fffaf3;--sc-roof:#b0603e;--sc-dome:#8ba4b7;--sc-minaret:#fffaf3;--sc-stone:#f1e5d0;--sc-arch:#c6ae8b;
+  --sc-dune1:#f6dda9;--sc-dune2:#f0c983;--sc-bank2:#e9bb69;--sc-water-a:#43bd9d;--sc-water-b:#3dbfb5;--sc-water-c:#37b1ca;
+  --sc-trunk:#a8763f;--sc-rings:#7d5228;--sc-frond1:#3f9d6d;--sc-frond2:#2d8358;--sc-nut:#8a5a2b;--sc-spark:rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){:root{
+  --sky-a:#0c1430;--sky-b:#241a3a;--sky-c:#36222f;--glow-a:rgba(255,196,110,.17);--glow-b:rgba(255,196,110,0);
+  --sc-mtn:#1d2e3e;--sc-hill1:#1c3a33;--sc-bank1:#152f29;--sc-cypress:#0e281f;
+  --sc-wall:#b6a995;--sc-roof:#5d3727;--sc-dome:#4b5c6b;--sc-minaret:#c6bba9;--sc-stone:#8d816d;--sc-arch:#5f5543;
+  --sc-dune1:#4a3a2a;--sc-dune2:#5b452f;--sc-bank2:#4e3a26;--sc-water-a:#1a5048;--sc-water-b:#1a4b55;--sc-water-c:#1a455b;
+  --sc-trunk:#5c4127;--sc-rings:#3a2817;--sc-frond1:#21503a;--sc-frond2:#19402e;--sc-nut:#3f2b19;--sc-spark:rgba(255,231,166,.8)}}
+.scenery{position:absolute;z-index:0;top:0;left:0;right:0;height:320px;overflow:hidden;pointer-events:none;
+  background:linear-gradient(var(--sky-a),var(--sky-a)) 0 0/100% 40px no-repeat}
+.scenery svg{position:absolute;left:0;bottom:0;width:100%;height:320px}
+@media (min-width:600px){.scenery{height:344px}}
+.sc-sky{fill:url(#sc-sky)}.sc-sky-a{stop-color:var(--sky-a)}.sc-sky-b{stop-color:var(--sky-b)}.sc-sky-c{stop-color:var(--sky-c)}
+.sc-glow{fill:url(#sc-glow)}.sc-glow-a{stop-color:var(--glow-a)}.sc-glow-b{stop-color:var(--glow-b)}
+.sc-water{fill:url(#sc-water)}.sc-water-a{stop-color:var(--sc-water-a)}.sc-water-b{stop-color:var(--sc-water-b)}.sc-water-c{stop-color:var(--sc-water-c)}
+.sc-clouds{fill:var(--sc-cloud);opacity:.85}
+.sc-night{display:none}.sc-star{fill:#fff6dc}.sc-moon{fill:#ffe6a3}
+.sc-mtn{fill:var(--sc-mtn)}.sc-hill1{fill:var(--sc-hill1)}.sc-cypress{fill:var(--sc-cypress)}
+.sc-wall{fill:var(--sc-wall)}.sc-roof{fill:var(--sc-roof)}.sc-dome,.sc-cone{fill:var(--sc-dome)}.sc-minaret{fill:var(--sc-minaret)}
+.sc-stone{fill:var(--sc-stone)}.sc-arch{fill:none;stroke:var(--sc-arch);stroke-width:2}
+.sc-dune1{fill:var(--sc-dune1)}.sc-dune2{fill:var(--sc-dune2)}
+.sc-bank{fill:url(#sc-bankg)}.sc-bank-a{stop-color:var(--sc-bank1)}.sc-bank-b{stop-color:var(--sc-bank2)}
+.sc-trunk{fill:none;stroke:var(--sc-trunk);stroke-linecap:round}
+.sc-rings{fill:none;stroke:var(--sc-rings);stroke-dasharray:1.6 4.4;opacity:.5}
+.sc-frond1{fill:var(--sc-frond1)}.sc-frond2{fill:var(--sc-frond2)}.sc-nut{fill:var(--sc-nut)}
+.sc-spark{fill:none;stroke:var(--sc-spark);stroke-width:1.6;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.sc-clouds{display:none}.sc-night{display:inline}}
+
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
+.langs[hidden]{display:flex!important;visibility:hidden} /* ohne JS: Platz bleibt frei, damit die Texte nicht in die Landschaft rutschen */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:var(--glow),var(--bg);background-repeat:no-repeat;color:var(--text);font:400 1.0625rem/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html[lang="ar"] body *{letter-spacing:0!important}
@@ -46,7 +80,7 @@ svg{display:block}
 .pending .page{visibility:hidden;animation:reveal 0s linear 1.2s forwards}
 @keyframes reveal{to{visibility:visible}}
 
-.page{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+.page{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:24px 16px 48px}
 @media (min-width:600px){.page{padding:48px 24px 64px}}
 
 /* Sprachwahl */
@@ -66,7 +100,7 @@ svg{display:block}
 
 /* Kopf mit Dallah-Szene: 3D-Bild aus dallah3d.js (.scene3d) oder SVG-Zeichnung (.scene) vor einem runden Teller */
 .intro{text-align:center;margin-bottom:32px}
-.badge{position:relative;width:224px;height:168px;margin:0 auto 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.badge{position:relative;width:224px;height:168px;margin:0 auto 32px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .badge::before{content:"";position:absolute;inset:0 28px;border-radius:50%;background:var(--badge-bg);border:1px solid var(--line);box-shadow:var(--shadow)}
 .scene{position:relative;width:100%;height:100%;overflow:visible}
 .scene3d{position:absolute;inset:0;width:100%;height:100%;display:block}

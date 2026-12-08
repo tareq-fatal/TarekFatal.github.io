@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Team aus KI-Agenten · Tarek Fatal</title>
+<meta name="description" content="Wie ich mit mehreren KI-Agenten arbeite: Task-Tracker, eigene MCP-Schnittstelle, klare Regeln – und warum am Ende ein Mensch prüft.">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Tarek Fatal">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tarekfatal.com/artikel/ki-agenten-team/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mein Team aus KI-Agenten">
+<meta property="og:description" content="Wie ich mit mehreren KI-Agenten arbeite: Task-Tracker, eigene MCP-Schnittstelle, klare Regeln – und warum am Ende ein Mensch prüft.">
+<meta property="og:url" content="https://tarekfatal.com/artikel/ki-agenten-team/">
+<meta property="og:image" content="https://tarekfatal.com/og.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mein Team aus KI-Agenten", "description": "Wie ich mit mehreren KI-Agenten arbeite: Task-Tracker, eigene MCP-Schnittstelle, klare Regeln – und warum am Ende ein Mensch prüft.", "inLanguage": "de", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://tarekfatal.com/artikel/ki-agenten-team/", "image": "https://tarekfatal.com/og.jpg", "author": {"@type": "Person", "name": "Tarek Fatal", "url": "https://tarekfatal.com/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0a1624;--ink:#e8f0f7;--muted:#a8bccd;--line:#23384d;--link:#8fd3ff;--soft:#0f2236;--hero:#0b1f33}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--hero);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:inline-block;padding-block:12px;font:400 24px/1 Georgia,"Times New Roman",serif;color:#fff;text-decoration:none}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600;font-size:16px;text-decoration:none}
+main{max-width:740px;margin:0 auto;padding:48px max(5vw,16px) 8px}
+.kick{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+h1{margin:0 0 18px;font:400 clamp(32px,5.2vw,46px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.lead{margin:0 0 10px;font-size:20px;line-height:1.55}
+.meta{margin:0 0 34px;font-size:15px;color:var(--muted)}
+article h3{margin:40px 0 12px;font:400 26px/1.25 Georgia,"Times New Roman",serif}
+article p{margin:0 0 16px}
+article ul,article ol{margin:0 0 18px;padding-left:1.3em}
+article li{margin:6px 0}
+article strong{color:#fff}
+article p em{font-size:15px;color:var(--muted)}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+table{width:100%;margin:4px 0 18px;border-collapse:collapse;font-size:16px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td:first-child{white-space:nowrap;font-weight:600}
+@media(max-width:560px){td:first-child{white-space:normal}th,td{padding:10px 8px}}
+ul.checklist{padding-left:0;list-style:none}
+ul.checklist li{position:relative;padding-left:34px}
+ul.checklist li::before{content:"";position:absolute;left:0;top:.25em;width:20px;height:20px;border:2px solid #8fb4d6;border-radius:6px}
+.next{max-width:740px;margin:24px auto 0;padding:0 max(5vw,16px)}
+.box{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.box p{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--link);color:var(--hero);font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+footer{max-width:740px;margin:32px auto 0;padding:16px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer a{display:inline-block;padding-block:12px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Tarek Fatal</a><a class="back" href="/#articles">← Alle Artikel</a></header>
+<main><article>
+<p class="kick">KI</p>
+<h1>Mein Team aus KI-Agenten</h1>
+<p class="lead">Ich arbeite heute mit mehreren KI-Agenten gleichzeitig. Das klingt nach Science-Fiction, ist aber vor allem Ordnung: klare Aufgaben, klare Regeln – und am Ende prüft ein Mensch.</p>
+<p class="meta">8. Dezember 2026 · 1 Min. Lesezeit · Tarek Fatal</p>
+<h3>Wie es aufgebaut ist</h3>
+<ul>
+<li><strong>Ein Task-Tracker in der Mitte.</strong> Jede Aufgabe hat eine Karte mit Ziel, Stand und Kommentaren.</li>
+<li><strong>Eine eigene MCP-Schnittstelle.</strong> Über das Model Context Protocol lesen und schreiben die Agenten Aufgaben, Wissen und Entscheidungen – so wie ein Kollege im Ticketsystem.</li>
+<li><strong>Mehrere Agenten parallel.</strong> Einer programmiert, einer recherchiert, einer prüft.</li>
+</ul>
+<h3>Die Regeln, die alles zusammenhalten</h3>
+<ol>
+<li>Jede Arbeit ist ein eigener Zweig mit Pull Request. Was nicht hochgeladen ist, gibt es nicht.</li>
+<li>Fertig ist erst, was ich abgenommen habe. Kein Agent schließt eine Aufgabe selbst.</li>
+<li>Keine Passwörter und keine Schlüssel im Code.</li>
+<li>Live geht nur, was ich freigebe.</li>
+<li>Wissen wird aufgeschrieben. Stand und Entscheidungen landen im Tracker, damit der nächste Agent dort weitermacht.</li>
+</ol>
+<h3>Was gut funktioniert</h3>
+<ul>
+<li>Routinearbeit: Tests, Dokumentation, Recherche, erste Entwürfe.</li>
+<li>Mehrere Dinge gleichzeitig: Während ich eine Sache prüfe, arbeitet der nächste Agent schon weiter.</li>
+</ul>
+<h3>Wo ein Mensch bleibt</h3>
+<ul>
+<li>Bei Entscheidungen, die man nicht zurückdrehen kann.</li>
+<li>Bei allem, was Geld kostet oder nach außen geht.</li>
+<li>Bei der Frage, ob etwas wirklich fertig ist.</li>
+</ul>
+<p>Die Maschine arbeitet, ein Mensch prüft. Das gilt bei der E-Rechnung – und genauso im eigenen Team aus Agenten.</p>
+</article></main>
+<aside class="next"><div class="box"><p>Fragen oder Anmerkungen zum Artikel? Schreiben Sie mir.</p><a class="btn" href="/#kontakt">E-Mail schreiben</a></div></aside>
+<footer><a href="/">Zur Startseite</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><br><span lang="en">This article is in German.</span></footer>
+</body>
+</html>

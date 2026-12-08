@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug · Tarek Fatal</title>
+<meta name="description" content="Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Tarek Fatal">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tarekfatal.com/artikel/server-migration-sap-business-one/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug">
+<meta property="og:description" content="Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.">
+<meta property="og:url" content="https://tarekfatal.com/artikel/server-migration-sap-business-one/">
+<meta property="og:image" content="https://tarekfatal.com/og.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug", "description": "Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.", "inLanguage": "de", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://tarekfatal.com/artikel/server-migration-sap-business-one/", "image": "https://tarekfatal.com/og.jpg", "author": {"@type": "Person", "name": "Tarek Fatal", "url": "https://tarekfatal.com/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0a1624;--ink:#e8f0f7;--muted:#a8bccd;--line:#23384d;--link:#8fd3ff;--soft:#0f2236;--hero:#0b1f33}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--hero);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:inline-block;padding-block:12px;font:400 24px/1 Georgia,"Times New Roman",serif;color:#fff;text-decoration:none}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600;font-size:16px;text-decoration:none}
+main{max-width:740px;margin:0 auto;padding:48px max(5vw,16px) 8px}
+.kick{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+h1{margin:0 0 18px;font:400 clamp(32px,5.2vw,46px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.lead{margin:0 0 10px;font-size:20px;line-height:1.55}
+.meta{margin:0 0 34px;font-size:15px;color:var(--muted)}
+article h3{margin:40px 0 12px;font:400 26px/1.25 Georgia,"Times New Roman",serif}
+article p{margin:0 0 16px}
+article ul,article ol{margin:0 0 18px;padding-left:1.3em}
+article li{margin:6px 0}
+article strong{color:#fff}
+article p em{font-size:15px;color:var(--muted)}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+table{width:100%;margin:4px 0 18px;border-collapse:collapse;font-size:16px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td:first-child{white-space:nowrap;font-weight:600}
+@media(max-width:560px){td:first-child{white-space:normal}th,td{padding:10px 8px}}
+ul.checklist{padding-left:0;list-style:none}
+ul.checklist li{position:relative;padding-left:34px}
+ul.checklist li::before{content:"";position:absolute;left:0;top:.25em;width:20px;height:20px;border:2px solid #8fb4d6;border-radius:6px}
+.next{max-width:740px;margin:24px auto 0;padding:0 max(5vw,16px)}
+.box{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.box p{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--link);color:var(--hero);font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+footer{max-width:740px;margin:32px auto 0;padding:16px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer a{display:inline-block;padding-block:12px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Tarek Fatal</a><a class="back" href="/#articles">← Alle Artikel</a></header>
+<main><article>
+<p class="kick">SAP Business One</p>
+<h1>Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug</h1>
+<p class="lead">Ein neuer Server für SAP Business One klingt nach Technik. In Wahrheit ist es vor allem Planung. Diese Checkliste nutze ich selbst – vom ersten Aufschreiben bis zum Tag danach.</p>
+<p class="meta">8. Dezember 2026 · 2 Min. Lesezeit · Tarek Fatal</p>
+<h3>Vorher: aufschreiben, was da ist</h3>
+<ul class="checklist">
+<li>Versionen notieren: SAP Business One mit Patch, SQL Server, Windows.</li>
+<li>Alle Firmendatenbanken und SBO-COMMON auflisten.</li>
+<li>Add-ons, Schnittstellen und Dienste aufschreiben – auch die, an die keiner mehr denkt.</li>
+<li>Geplante Aufgaben notieren: SQL-Agent-Jobs, Windows-Aufgaben, Datensicherung.</li>
+<li>Pfade aus den Allgemeinen Einstellungen notieren: Anlagen, Bilder, Word- und Excel-Vorlagen.</li>
+<li>Neue Lizenz einplanen: Ein neuer Server hat einen neuen Hardwareschlüssel, und dafür braucht es einen neuen Lizenzschlüssel.</li>
+</ul>
+<h3>Der Probe-Umzug</h3>
+<ul class="checklist">
+<li>Neuen Server aufsetzen: SQL Server in einer Version, die zur SAP-Business-One-Version passt, und dieselbe Version von SAP Business One wie bisher.</li>
+<li>Die Sicherungen der Datenbanken auf dem neuen Server zurückspielen.</li>
+<li>SQL-Anmeldungen neu anlegen – sie stecken nicht in der Datenbanksicherung.</li>
+<li>Add-ons neu registrieren und auf den Arbeitsplätzen testen.</li>
+<li>Mit echten Abläufen testen: Beleg anlegen, drucken, per E-Mail senden, Schnittstellen auslösen.</li>
+</ul>
+<h3>Der Umzugstag</h3>
+<ul class="checklist">
+<li>Benutzer informieren und ein ruhiges Zeitfenster wählen, zum Beispiel Freitagabend.</li>
+<li>Auf dem alten Server alle abmelden und eine letzte Sicherung ziehen.</li>
+<li>Sicherung zurückspielen und den Lizenzschlüssel einspielen.</li>
+<li>In der Firewall die Ports für Lizenzdienst und SLD öffnen.</li>
+<li>Die Arbeitsplätze auf den neuen Server zeigen lassen.</li>
+<li>Kurzer Test mit zwei, drei Schlüsselbenutzern, bevor alle wieder loslegen.</li>
+</ul>
+<h3>Danach</h3>
+<ul class="checklist">
+<li>Den alten Server noch ein paar Wochen aufheben, aber nicht mehr darauf arbeiten.</li>
+<li>Prüfen, ob Jobs und Sicherungen auf dem neuen Server wirklich laufen – nicht nur, ob sie eingerichtet sind.</li>
+<li>Den alten Server stilllegen und die alte Lizenz aufräumen.</li>
+</ul>
+<h3>Was ich gelernt habe</h3>
+<ol>
+<li>Umzug und Versions-Upgrade nicht am selben Tag. Erst umziehen, dann upgraden – eine Änderung nach der anderen.</li>
+<li>Der Probe-Umzug ist der eigentliche Umzug. Der echte Tag ist dann nur noch eine Wiederholung.</li>
+<li>Die Liste der vergessenen Dinge ist immer länger als gedacht: ein Drucker, ein Job, ein Pfad.</li>
+</ol>
+<p><em>Quelle: <a href="https://help.sap.com/docs/SAP_BUSINESS_ONE_ADMIN_GUIDE_SQL/f6fb230cc90949d8b66586a39189992b/25a9e521a7e445fb92bfcd90baae1fa0.html">SAP Help – License Control Center</a>: neuer Lizenzschlüssel, wenn sich der Hardwareschlüssel ändert; der Port des Lizenzdienstes und der Port danach müssen in der Firewall offen sein.</em></p>
+</article></main>
+<aside class="next"><div class="box"><p>Fragen oder Anmerkungen zum Artikel? Schreiben Sie mir.</p><a class="btn" href="/#kontakt">E-Mail schreiben</a></div></aside>
+<footer><a href="/">Zur Startseite</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><br><span lang="en">This article is in German.</span></footer>
+</body>
+</html>

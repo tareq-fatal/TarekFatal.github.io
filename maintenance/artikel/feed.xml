@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Tarek Fatal – Artikel</title>
+  <link>https://tarekfatal.com/artikel/</link>
+  <atom:link href="https://tarekfatal.com/artikel/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Artikel aus der Praxis über SAP Business One, SAP FSM, IoT, Programmierung, KI und Buchhaltung – und ein bisschen Leben. Ohne Firmendaten.</description>
+  <language>de-de</language>
+  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>SAP FSM und SAP Business One: was wirklich synchronisiert wird</title>
+    <link>https://tarekfatal.com/artikel/sap-fsm-und-sap-business-one/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/sap-fsm-und-sap-business-one/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>SAP FSM</category>
+    <category>SAP Business One</category>
+    <description>Welche Daten zwischen SAP Business One und SAP FSM fließen, was der SAP B1 Cloud Connector braucht und wo es in der Praxis hakt – mit Checkliste. Stand Dezember 2026.</description>
+  </item>
+  <item>
+    <title>Vom Funk-Sensor zum Serviceauftrag: wie aus einem Signal ein Einsatz wird</title>
+    <link>https://tarekfatal.com/artikel/vom-sensor-zum-serviceauftrag/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/vom-sensor-zum-serviceauftrag/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>IoT</category>
+    <category>SAP FSM</category>
+    <category>SAP Business One</category>
+    <category>Programmierung</category>
+    <description>Wie aus dem Signal eines Funk-Sensors ein Serviceabruf in SAP Business One und ein Einsatz in SAP FSM wird: Signale einordnen, doppelte Meldungen abfangen, Funkstille erkennen.</description>
+  </item>
+  <item>
+    <title>DI API oder Service Layer? Eine Entscheidungshilfe für SAP Business One</title>
+    <link>https://tarekfatal.com/artikel/di-api-oder-service-layer/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/di-api-oder-service-layer/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Programmierung</category>
+    <category>SAP Business One</category>
+    <description>DI API, UI API oder Service Layer? Unterschiede, Code-Beispiele in C# und HTTP, Transaktionen, PATCH statt PUT, SQL Query und Webhooks – Stand Dezember 2026.</description>
+  </item>
+  <item>
+    <title>E-Rechnung 2027: was sich im Alltag ändert</title>
+    <link>https://tarekfatal.com/artikel/e-rechnung-2027/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/e-rechnung-2027/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Buchhaltung</category>
+    <category>SAP Business One</category>
+    <description>Wer ab 2027 E-Rechnungen ausstellen muss, was XRechnung und ZUGFeRD sind und was sich im Alltag mit SAP Business One ändert – Stand Dezember 2026.</description>
+  </item>
+  <item>
+    <title>Warum mein Lebenslauf ein Spiel ist</title>
+    <link>https://tarekfatal.com/artikel/lebenslauf-als-spiel/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/lebenslauf-als-spiel/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Leben</category>
+    <description>Wie aus meinem Lebenslauf ein Spiel mit neun Welten wurde – von China über Kuwait und Syrien bis nach Hamburg und zu meinem Team aus KI-Agenten.</description>
+  </item>
+  <item>
+    <title>Mein Team aus KI-Agenten</title>
+    <link>https://tarekfatal.com/artikel/ki-agenten-team/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/ki-agenten-team/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>KI</category>
+    <category>Programmierung</category>
+    <description>Wie ich mit mehreren KI-Agenten arbeite: Task-Tracker, eigene MCP-Schnittstelle, klare Regeln – und warum am Ende ein Mensch prüft.</description>
+  </item>
+  <item>
+    <title>DATEV und SAP Business One: wie die Buchhaltung zum Steuerberater kommt</title>
+    <link>https://tarekfatal.com/artikel/datev-und-sap-business-one/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/datev-und-sap-business-one/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Buchhaltung</category>
+    <category>SAP Business One</category>
+    <description>Wie eine Eingangsrechnung in SAP Business One bezahlt wird und wie die Buchungen über die DATEV-Schnittstelle zum Steuerberater kommen.</description>
+  </item>
+  <item>
+    <title>Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug</title>
+    <link>https://tarekfatal.com/artikel/server-migration-sap-business-one/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/server-migration-sap-business-one/</guid>
+    <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+    <category>SAP Business One</category>
+    <description>Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.</description>
+  </item>
+</channel>
+</rss>

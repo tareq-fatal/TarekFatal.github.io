@@ -6,10 +6,16 @@ Developer for SAP Business One, SAP FSM and AI. On tarekfatal.com he writes prac
 
 ## Artikel
 
-- [E-Rechnung 2027: was sich im Alltag ändert](https://tarekfatal.com/artikel/e-rechnung-2027/): Wer ab 2027 E-Rechnungen ausstellen muss, was XRechnung und ZUGFeRD sind und was sich im Alltag mit SAP Business One ändert – Stand Dezember 2026.
-- [DATEV und SAP Business One: wie die Buchhaltung zum Steuerberater kommt](https://tarekfatal.com/artikel/datev-und-sap-business-one/): Wie eine Eingangsrechnung in SAP Business One bezahlt wird und wie die Buchungen über die DATEV-Schnittstelle zum Steuerberater kommen.
-- [Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug](https://tarekfatal.com/artikel/server-migration-sap-business-one/): Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.
-- [Mein Team aus KI-Agenten](https://tarekfatal.com/artikel/ki-agenten-team/): Wie ich mit mehreren KI-Agenten arbeite: Task-Tracker, eigene MCP-Schnittstelle, klare Regeln – und warum am Ende ein Mensch prüft.
+Übersicht mit Filter nach Thema: https://tarekfatal.com/artikel/ – RSS: https://tarekfatal.com/artikel/feed.xml
+
+- [SAP FSM und SAP Business One: was wirklich synchronisiert wird](https://tarekfatal.com/artikel/sap-fsm-und-sap-business-one/) (SAP FSM, SAP Business One): Welche Daten zwischen SAP Business One und SAP FSM fließen, was der SAP B1 Cloud Connector braucht und wo es in der Praxis hakt – mit Checkliste. Stand Dezember 2026.
+- [Vom Funk-Sensor zum Serviceauftrag: wie aus einem Signal ein Einsatz wird](https://tarekfatal.com/artikel/vom-sensor-zum-serviceauftrag/) (IoT, SAP FSM, SAP Business One, Programmierung): Wie aus dem Signal eines Funk-Sensors ein Serviceabruf in SAP Business One und ein Einsatz in SAP FSM wird: Signale einordnen, doppelte Meldungen abfangen, Funkstille erkennen.
+- [DI API oder Service Layer? Eine Entscheidungshilfe für SAP Business One](https://tarekfatal.com/artikel/di-api-oder-service-layer/) (Programmierung, SAP Business One): DI API, UI API oder Service Layer? Unterschiede, Code-Beispiele in C# und HTTP, Transaktionen, PATCH statt PUT, SQL Query und Webhooks – Stand Dezember 2026.
+- [E-Rechnung 2027: was sich im Alltag ändert](https://tarekfatal.com/artikel/e-rechnung-2027/) (Buchhaltung, SAP Business One): Wer ab 2027 E-Rechnungen ausstellen muss, was XRechnung und ZUGFeRD sind und was sich im Alltag mit SAP Business One ändert – Stand Dezember 2026.
+- [Warum mein Lebenslauf ein Spiel ist](https://tarekfatal.com/artikel/lebenslauf-als-spiel/) (Leben): Wie aus meinem Lebenslauf ein Spiel mit neun Welten wurde – von China über Kuwait und Syrien bis nach Hamburg und zu meinem Team aus KI-Agenten.
+- [Mein Team aus KI-Agenten](https://tarekfatal.com/artikel/ki-agenten-team/) (KI, Programmierung): Wie ich mit mehreren KI-Agenten arbeite: Task-Tracker, eigene MCP-Schnittstelle, klare Regeln – und warum am Ende ein Mensch prüft.
+- [DATEV und SAP Business One: wie die Buchhaltung zum Steuerberater kommt](https://tarekfatal.com/artikel/datev-und-sap-business-one/) (Buchhaltung, SAP Business One): Wie eine Eingangsrechnung in SAP Business One bezahlt wird und wie die Buchungen über die DATEV-Schnittstelle zum Steuerberater kommen.
+- [Server-Migration mit SAP Business One: eine Checkliste für einen ruhigen Umzug](https://tarekfatal.com/artikel/server-migration-sap-business-one/) (SAP Business One): Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.
 
 ## Was ich kann
 
@@ -38,6 +44,7 @@ Deutsch, Englisch, Arabisch
 ## Seiten
 
 - [Startseite](https://tarekfatal.com/): Was ich kann, Artikel, Lebenslauf als Spiel und Film
+- [Artikel](https://tarekfatal.com/artikel/): alle Artikel, nach Thema filterbar
 - [Impressum](https://tarekfatal.com/impressum/)
 - [Datenschutz](https://tarekfatal.com/datenschutz/)
 

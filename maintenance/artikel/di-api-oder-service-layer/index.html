@@ -179,10 +179,14 @@ call.CustomerCode = <span class="s">"C20000"</span>;
 call.Subject = <span class="s">"Gerät meldet Störung"</span>;
 
 <span class="k">if</span> (call.Add() != 0)
-    <span class="k">throw</span> <span class="k">new</span> InvalidOperationException(company.GetLastErrorDescription());</code></pre>
+    <span class="k">throw</span> <span class="k">new</span> Exception(company.GetLastErrorDescription());</code></pre>
 <p>Und einmal mit dem Service Layer:</p>
 <pre data-lang="HTTP"><code><span class="k">POST</span> /b1s/v2/Login
-{ <span class="s">"CompanyDB"</span>: <span class="s">"&lt;Datenbank&gt;"</span>, <span class="s">"UserName"</span>: <span class="s">"&lt;Benutzer&gt;"</span>, <span class="s">"Password"</span>: <span class="s">"&lt;aus dem Tresor&gt;"</span> }
+{
+  <span class="s">"CompanyDB"</span>: <span class="s">"&lt;Datenbank&gt;"</span>,
+  <span class="s">"UserName"</span>: <span class="s">"&lt;Benutzer&gt;"</span>,
+  <span class="s">"Password"</span>: <span class="s">"&lt;aus dem Tresor&gt;"</span>
+}
 
 <span class="k">POST</span> /b1s/v2/ServiceCalls
 { <span class="s">"CustomerCode"</span>: <span class="s">"C20000"</span>, <span class="s">"Subject"</span>: <span class="s">"Gerät meldet Störung"</span> }</code></pre>

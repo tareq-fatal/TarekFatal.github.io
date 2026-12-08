@@ -1,0 +1,35 @@
+# Tarek Fatal
+
+> Entwickler aus Leidenschaft für SAP Business One, SAP FSM (Field Service Management), IoT und KI. Auf tarekfatal.com erzählt er seinen Lebenslauf als Geschichte – zum Lesen, als Spiel und als Film, auf Deutsch und Englisch.
+
+Developer at heart for SAP Business One, SAP FSM, IoT and AI. The website tells his CV as a story – to read, as a game and as a film, in German and English.
+
+## Schwerpunkte
+
+- ERP – SAP Business One (seit 2018): Add-ons und Schnittstellen über Service Layer und DI API (C#/.NET), SQL Server und Crystal Reports – bis zu Server und Migration.
+- Außendienst – SAP FSM (seit 2021): Synchronisation mit SAP Business One über den Cloud Connector, mit eigenem Überwachungsprogramm und eigenem FSM-Web-Container.
+- IoT: Funk-Rauchmelder melden Wartung und Status; der Monteur sieht vor Ort sofort, ob jeder Melder sendet. Studium Elektronik & Kommunikation.
+- Automatisierung & KI: E-Rechnung mit XRechnung und ZUGFeRD, Einsätze mit einem Klick, KI-Prüfung von Unterlagen und eigene MCP-Schnittstellen.
+
+## Zertifikate
+
+- SAP Business One TB1300 – SDK (10/2021)
+- SAP Business One TB1000 – Logistics (11/2021)
+- SAP Business One TB1200 – Implementation & Support (05/2022)
+- SAP FSM Cloud Reporting & Dashboards (07/2022)
+- Exploring the SAP Business AI Portfolio (2024)
+
+## Sprachen
+
+Deutsch, Englisch, Arabisch
+
+## Seiten
+
+- [Startseite](https://tarekfatal.com/): Lebenslauf als Geschichte, Spiel und Film
+- [Impressum](https://tarekfatal.com/impressum/)
+- [Datenschutz](https://tarekfatal.com/datenschutz/)
+
+## Kontakt
+
+- E-Mail: tarek@tarekfatal.com
+- GitHub: https://github.com/tareq-fatal

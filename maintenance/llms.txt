@@ -32,4 +32,5 @@ Deutsch, Englisch, Arabisch
 ## Kontakt
 
 - E-Mail: tarek@tarekfatal.com
+- LinkedIn: https://www.linkedin.com/in/tarek-fatal-3a1000111/
 - GitHub: https://github.com/tareq-fatal

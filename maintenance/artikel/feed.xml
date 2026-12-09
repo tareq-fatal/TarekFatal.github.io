@@ -6,7 +6,16 @@
   <atom:link href="https://tarekfatal.com/artikel/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Artikel aus der Praxis über SAP Business One, SAP FSM, IoT, Programmierung, KI und Buchhaltung – und ein bisschen Leben. Ohne Firmendaten.</description>
   <language>de-de</language>
-  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Aus SAP FSM wird FSA: was die neuen Funktionen im Alltag bringen</title>
+    <link>https://tarekfatal.com/artikel/sap-fsm-wird-fsa/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/sap-fsm-wird-fsa/</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+    <category>SAP FSM</category>
+    <category>KI</category>
+    <description>SAP FSM heißt seit Release 2605 SAP Field Service and Asset Management (FSA): Auslastungsplanung, KI-Filter auf der Plantafel, Joule, Roadmap, SAP AI Units und WalkMe – Stand Dezember 2026.</description>
+  </item>
   <item>
     <title>SAP FSM und SAP Business One: was wirklich synchronisiert wird</title>
     <link>https://tarekfatal.com/artikel/sap-fsm-und-sap-business-one/</link>

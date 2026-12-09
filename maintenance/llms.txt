@@ -8,6 +8,7 @@ Developer for SAP Business One, SAP FSM and AI. On tarekfatal.com he writes prac
 
 Übersicht mit Filter nach Thema: https://tarekfatal.com/artikel/ – RSS: https://tarekfatal.com/artikel/feed.xml
 
+- [Aus SAP FSM wird FSA: was die neuen Funktionen im Alltag bringen](https://tarekfatal.com/artikel/sap-fsm-wird-fsa/) (SAP FSM, KI): SAP FSM heißt seit Release 2605 SAP Field Service and Asset Management (FSA): Auslastungsplanung, KI-Filter auf der Plantafel, Joule, Roadmap, SAP AI Units und WalkMe – Stand Dezember 2026.
 - [SAP FSM und SAP Business One: was wirklich synchronisiert wird](https://tarekfatal.com/artikel/sap-fsm-und-sap-business-one/) (SAP FSM, SAP Business One): Welche Daten zwischen SAP Business One und SAP FSM fließen, was der SAP B1 Cloud Connector braucht und wo es in der Praxis hakt – mit Checkliste. Stand Dezember 2026.
 - [Vom Funk-Sensor zum Serviceauftrag: wie aus einem Signal ein Einsatz wird](https://tarekfatal.com/artikel/vom-sensor-zum-serviceauftrag/) (IoT, SAP FSM, SAP Business One, Programmierung): Wie aus dem Signal eines Funk-Sensors ein Serviceabruf in SAP Business One und ein Einsatz in SAP FSM wird: Signale einordnen, doppelte Meldungen abfangen, Funkstille erkennen.
 - [DI API oder Service Layer? Eine Entscheidungshilfe für SAP Business One](https://tarekfatal.com/artikel/di-api-oder-service-layer/) (Programmierung, SAP Business One): DI API, UI API oder Service Layer? Unterschiede, Code-Beispiele in C# und HTTP, Transaktionen, PATCH statt PUT, SQL Query und Webhooks – Stand Dezember 2026.

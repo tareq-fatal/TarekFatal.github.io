@@ -6,7 +6,36 @@
   <atom:link href="https://tarekfatal.com/artikel/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Artikel aus der Praxis über SAP Business One, SAP FSM, IoT, Programmierung, KI und Buchhaltung – und ein bisschen Leben. Ohne Firmendaten.</description>
   <language>de-de</language>
-  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>KI im Außendienst: was heute hilft und was noch Versprechen ist</title>
+    <link>https://tarekfatal.com/artikel/ki-im-aussendienst/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/ki-im-aussendienst/</guid>
+    <pubDate>Tue, 15 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>KI</category>
+    <category>SAP FSM</category>
+    <description>Welche KI-Funktionen SAP für FSM heute anbietet, was sie voraussetzen, was Herstellerzahlen wert sind und wo ein Mensch bleibt.</description>
+  </item>
+  <item>
+    <title>Standard, Erweiterung oder eigene Entwicklung?</title>
+    <link>https://tarekfatal.com/artikel/standard-erweiterung-oder-eigene-entwicklung/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/standard-erweiterung-oder-eigene-entwicklung/</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <category>Programmierung</category>
+    <description>Vier Stufen von der Einstellung bis zur eigenen Entwicklung in SAP FSM – und wie man entscheidet, wann sich Programmieren lohnt.</description>
+  </item>
+  <item>
+    <title>Aus SAP FSM wird FSA: was die neuen Funktionen im Alltag bringen</title>
+    <link>https://tarekfatal.com/artikel/sap-fsm-wird-fsa/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/sap-fsm-wird-fsa/</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+    <category>SAP FSM</category>
+    <category>KI</category>
+    <description>SAP FSM heißt seit Release 2605 SAP Field Service and Asset Management (FSA): Auslastungsplanung, KI-Filter auf der Plantafel, Joule, Roadmap, SAP AI Units und WalkMe – Stand Dezember 2026.</description>
+  </item>
   <item>
     <title>SAP FSM und SAP Business One: was wirklich synchronisiert wird</title>
     <link>https://tarekfatal.com/artikel/sap-fsm-und-sap-business-one/</link>
@@ -78,6 +107,136 @@
     <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
     <category>SAP Business One</category>
     <description>Checkliste für den Umzug von SAP Business One auf einen neuen Server: Vorbereitung, Probe-Umzug, Umzugstag und was danach zu prüfen ist.</description>
+  </item>
+  <item>
+    <title>Sensoren im Service: wann sich das lohnt</title>
+    <link>https://tarekfatal.com/artikel/sensoren-im-service-wann-es-sich-lohnt/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/sensoren-im-service-wann-es-sich-lohnt/</guid>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>IoT</category>
+    <category>SAP FSM</category>
+    <description>Wann sich Sensoren im Service lohnen: drei Bedingungen, drei Stufen und ein kleiner Anfang statt eines großen Projekts.</description>
+  </item>
+  <item>
+    <title>Wenn die Synchronisation still steht: warum Überwachung Chefsache ist</title>
+    <link>https://tarekfatal.com/artikel/synchronisation-ueberwachen/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/synchronisation-ueberwachen/</guid>
+    <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <category>SAP Business One</category>
+    <description>Was es kostet, wenn die Synchronisation zwischen SAP Business One und SAP FSM steht, was überwacht werden sollte und wer die Meldung bekommt.</description>
+  </item>
+  <item>
+    <title>Fünf Kennzahlen, die im Service wirklich etwas sagen</title>
+    <link>https://tarekfatal.com/artikel/kennzahlen-im-service/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/kennzahlen-im-service/</guid>
+    <pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <category>SAP Business One</category>
+    <description>Fünf Kennzahlen für den Außendienst – Erstlösungsquote, Tage bis zur Rechnung, Termintreue, Fahrzeit, offene Rückmeldungen – und woher die Daten kommen.</description>
+  </item>
+  <item>
+    <title>Wartungsverträge: Einsätze planen, bevor der Kunde anruft</title>
+    <link>https://tarekfatal.com/artikel/wartungsvertraege-und-wiederkehrende-einsaetze/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/wartungsvertraege-und-wiederkehrende-einsaetze/</guid>
+    <pubDate>Mon, 23 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP Business One</category>
+    <category>SAP FSM</category>
+    <description>Was ein Servicevertrag in SAP Business One regelt, was er nicht von selbst tut und wie aus Wartungsverträgen planbare Einsätze werden.</description>
+  </item>
+  <item>
+    <title>Warum FSM-Einführungen scheitern – und es selten an der Technik liegt</title>
+    <link>https://tarekfatal.com/artikel/warum-fsm-einfuehrungen-scheitern/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/warum-fsm-einfuehrungen-scheitern/</guid>
+    <pubDate>Wed, 18 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <description>Fünf Gründe, warum FSM-Einführungen haken – Zuständigkeit, Stammdaten, zu viel auf einmal, fehlende Einbindung, Papier – und woran man sie früh erkennt.</description>
+  </item>
+  <item>
+    <title>Die ersten 90 Tage mit SAP FSM</title>
+    <link>https://tarekfatal.com/artikel/die-ersten-90-tage-mit-sap-fsm/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/die-ersten-90-tage-mit-sap-fsm/</guid>
+    <pubDate>Fri, 13 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <description>Ein Plan für die ersten 90 Tage mit SAP FSM und SAP Business One: vier Abschnitte, klare Ziele – und was bewusst später kommt.</description>
+  </item>
+  <item>
+    <title>Was eine FSM-Einführung kostet: die Posten, die gern vergessen werden</title>
+    <link>https://tarekfatal.com/artikel/was-eine-fsm-einfuehrung-kostet/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/was-eine-fsm-einfuehrung-kostet/</guid>
+    <pubDate>Tue, 10 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <description>Die Kostenposten einer FSM-Einführung jenseits der Lizenz: Connector, Stammdaten, Checklisten, Geräte, Schulung, Betrieb und eigene Zeit.</description>
+  </item>
+  <item>
+    <title>Einsatzplanung: von Hand, mit Vorschlag oder automatisch</title>
+    <link>https://tarekfatal.com/artikel/einsatzplanung-von-hand-bis-automatisch/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/einsatzplanung-von-hand-bis-automatisch/</guid>
+    <pubDate>Thu, 05 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <description>Einsatzplanung in SAP FSM: von Hand auf der Plantafel, mit Vorschlag oder automatisch – was jede Stufe braucht und wann sich die nächste lohnt.</description>
+  </item>
+  <item>
+    <title>Checklisten im Außendienst: vom Formular zum Nachweis</title>
+    <link>https://tarekfatal.com/artikel/checklisten-im-aussendienst/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/checklisten-im-aussendienst/</guid>
+    <pubDate>Mon, 02 Nov 2026 08:00:00 +0000</pubDate>
+    <category>SAP FSM</category>
+    <description>Smartforms in SAP FSM: was digitale Checklisten können, sechs Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.</description>
+  </item>
+  <item>
+    <title>Die Techniker-App: was draußen wirklich zählt</title>
+    <link>https://tarekfatal.com/artikel/techniker-app-was-draussen-zaehlt/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/techniker-app-was-draussen-zaehlt/</guid>
+    <pubDate>Tue, 27 Oct 2026 08:00:00 +0000</pubDate>
+    <category>SAP FSM</category>
+    <description>Was die mobile App von SAP FSM kann – offline, Checklisten, Unterschrift – und woran sie im Alltag der Techniker gemessen wird.</description>
+  </item>
+  <item>
+    <title>Sieben Fragen, bevor Sie SAP FSM einführen</title>
+    <link>https://tarekfatal.com/artikel/sieben-fragen-vor-sap-fsm/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/sieben-fragen-vor-sap-fsm/</guid>
+    <pubDate>Wed, 21 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <description>Sieben Fragen, die vor einer Einführung von SAP FSM geklärt sein sollten: Ziel, Ablauf, Daten, Abrechnung, Netz, Zuständigkeit – mit Liste zum Abhaken.</description>
+  </item>
+  <item>
+    <title>Die Geräteakte: warum saubere Stammdaten Einsätze sparen</title>
+    <link>https://tarekfatal.com/artikel/geraeteakte-und-stammdaten/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/geraeteakte-und-stammdaten/</guid>
+    <pubDate>Fri, 16 Oct 2026 08:00:00 +0000</pubDate>
+    <category>SAP Business One</category>
+    <category>SAP FSM</category>
+    <description>Was in die Geräteakte (Kundenequipmentkarte) in SAP Business One gehört, was schlechte Stammdaten im Außendienst kosten und wie man in drei Schritten aufräumt.</description>
+  </item>
+  <item>
+    <title>Vom Anruf bis zur Rechnung: wo im Service das Geld liegen bleibt</title>
+    <link>https://tarekfatal.com/artikel/vom-anruf-bis-zur-rechnung/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/vom-anruf-bis-zur-rechnung/</guid>
+    <pubDate>Mon, 12 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <category>SAP Business One</category>
+    <description>Vom Kundenanruf bis zur Rechnung in sechs Schritten: wo im Außendienst Tage verloren gehen und was SAP Business One und SAP FSM daran ändern.</description>
+  </item>
+  <item>
+    <title>Was SAP FSM ist – und was es nicht ist</title>
+    <link>https://tarekfatal.com/artikel/was-sap-fsm-ist-und-was-nicht/</link>
+    <guid isPermaLink="true">https://tarekfatal.com/artikel/was-sap-fsm-ist-und-was-nicht/</guid>
+    <pubDate>Tue, 06 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Für Entscheider</category>
+    <category>SAP FSM</category>
+    <category>SAP Business One</category>
+    <description>Was SAP FSM im Außendienst übernimmt, was weiter SAP Business One führt und wer damit arbeitet – eine Einordnung für Geschäftsführung und Serviceleitung.</description>
   </item>
 </channel>
 </rss>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checklisten im Außendienst: vom Formular zum Nachweis · Tarek Fatal</title>
-<meta name="description" content="Smartforms in SAP FSM: was digitale Checklisten können, sechs Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.">
+<meta name="description" content="Smartforms in SAP FSM: was digitale Checklisten können, sieben Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.">
 <meta name="author" content="Tarek Fatal">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="color-scheme" content="dark">
@@ -18,13 +18,13 @@
 <meta property="og:site_name" content="Tarek Fatal">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Checklisten im Außendienst: vom Formular zum Nachweis">
-<meta property="og:description" content="Smartforms in SAP FSM: was digitale Checklisten können, sechs Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.">
+<meta property="og:description" content="Smartforms in SAP FSM: was digitale Checklisten können, sieben Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.">
 <meta property="og:url" content="https://tarekfatal.com/artikel/checklisten-im-aussendienst/">
 <meta property="og:image" content="https://tarekfatal.com/artikel/checklisten-im-aussendienst/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Checklisten im Außendienst: vom Formular zum Nachweis", "description": "Smartforms in SAP FSM: was digitale Checklisten können, sechs Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.", "inLanguage": "de", "datePublished": "2026-11-02", "dateModified": "2026-12-16", "mainEntityOfPage": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/", "url": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/", "image": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/og.jpg", "keywords": ["SAP FSM"], "articleSection": "SAP FSM", "wordCount": 446, "author": {"@type": "Person", "name": "Tarek Fatal", "url": "https://tarekfatal.com/", "sameAs": ["https://www.linkedin.com/in/tarek-fatal-3a1000111/", "https://github.com/tareq-fatal"]}, "publisher": {"@type": "Person", "name": "Tarek Fatal", "url": "https://tarekfatal.com/", "sameAs": ["https://www.linkedin.com/in/tarek-fatal-3a1000111/", "https://github.com/tareq-fatal"]}, "isPartOf": {"@type": "Blog", "name": "Tarek Fatal – Artikel", "url": "https://tarekfatal.com/artikel/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Checklisten im Außendienst: vom Formular zum Nachweis", "description": "Smartforms in SAP FSM: was digitale Checklisten können, sieben Regeln für gute Formulare und wie aus ausgefüllten Listen ein Nachweis wird.", "inLanguage": "de", "datePublished": "2026-11-02", "dateModified": "2026-12-16", "mainEntityOfPage": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/", "url": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/", "image": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/og.jpg", "keywords": ["SAP FSM"], "articleSection": "SAP FSM", "wordCount": 464, "author": {"@type": "Person", "name": "Tarek Fatal", "url": "https://tarekfatal.com/", "sameAs": ["https://www.linkedin.com/in/tarek-fatal-3a1000111/", "https://github.com/tareq-fatal"]}, "publisher": {"@type": "Person", "name": "Tarek Fatal", "url": "https://tarekfatal.com/", "sameAs": ["https://www.linkedin.com/in/tarek-fatal-3a1000111/", "https://github.com/tareq-fatal"]}, "isPartOf": {"@type": "Blog", "name": "Tarek Fatal – Artikel", "url": "https://tarekfatal.com/artikel/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tarek Fatal", "item": "https://tarekfatal.com/"}, {"@type": "ListItem", "position": 2, "name": "Artikel", "item": "https://tarekfatal.com/artikel/"}, {"@type": "ListItem", "position": 3, "name": "Checklisten im Außendienst: vom Formular zum Nachweis", "item": "https://tarekfatal.com/artikel/checklisten-im-aussendienst/"}]}</script>
 <style>
 @font-face{font-family:"TF Sans";font-weight:400;font-display:swap;src:url(/fonts/tf-sans-400.woff2) format("woff2")}
@@ -163,7 +163,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <p class="lead">Eine Checkliste ist mehr als eine Gedächtnisstütze. Sie ist der Nachweis, dass geprüft wurde – mit Datum, Messwert und Foto. In SAP FSM heißen Checklisten Smartforms. Hier steht, wie man sie baut, damit Techniker sie ausfüllen und das Büro die Daten wiederfindet.</p>
 <p class="meta"><time datetime="2026-11-02">2. November 2026</time> · 2 Min. Lesezeit · Tarek Fatal</p>
 <ul class="tags" aria-label="Schlagwörter"><li><a class="tag" href="/artikel/?tag=sap-fsm">SAP FSM</a></li></ul>
-<nav class="toc" aria-label="Inhalt"><p>Inhalt</p><ol><li><a href="#was-ein-smartform-kann">Was ein Smartform kann</a></li><li><a href="#sechs-regeln-fuer-gute-checklisten">Sechs Regeln für gute Checklisten</a></li><li><a href="#ein-beispiel-wartung-in-sieben-fragen">Ein Beispiel: Wartung in sieben Fragen</a></li><li><a href="#vom-formular-zum-nachweis">Vom Formular zum Nachweis</a></li><li><a href="#womit-anfangen">Womit anfangen</a></li><li><a href="#kurz-gesagt">Kurz gesagt</a></li></ol></nav>
+<nav class="toc" aria-label="Inhalt"><p>Inhalt</p><ol><li><a href="#was-ein-smartform-kann">Was ein Smartform kann</a></li><li><a href="#sieben-regeln-fuer-gute-checklisten">Sieben Regeln für gute Checklisten</a></li><li><a href="#ein-beispiel-wartung-in-sieben-fragen">Ein Beispiel: Wartung in sieben Fragen</a></li><li><a href="#vom-formular-zum-nachweis">Vom Formular zum Nachweis</a></li><li><a href="#womit-anfangen">Womit anfangen</a></li><li><a href="#kurz-gesagt">Kurz gesagt</a></li></ol></nav>
 <p>Meine ersten Jobs waren Gerätetests – Punkt für Punkt, nach Liste. Was ich dabei gelernt habe: Eine Liste, die zu lang ist, wird irgendwann nur noch abgehakt.</p>
 <h3 id="was-ein-smartform-kann">Was ein Smartform kann</h3>
 <ul>
@@ -174,12 +174,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <li>Eine Checkliste kann Pflicht sein. Dann lässt sich der Einsatz erst abschließen, wenn sie ausgefüllt ist.</li>
 <li>Zuordnen kann sie der Disponent – oder eine Regel erledigt das automatisch.</li>
 </ul>
-<h3 id="sechs-regeln-fuer-gute-checklisten">Sechs Regeln für gute Checklisten</h3>
+<h3 id="sieben-regeln-fuer-gute-checklisten">Sieben Regeln für gute Checklisten</h3>
 <ol>
 <li><strong>Kurz.</strong> Jede Frage muss jemand brauchen: der Kunde, die Technik oder die Abrechnung.</li>
 <li><strong>Zahlen als Zahl.</strong> „2,4 bar“ in einem Zahlenfeld lässt sich auswerten. Im Textfeld nicht.</li>
 <li><strong>Auswahl statt Freitext.</strong> SAP empfiehlt höchstens sieben Einträge pro Liste.</li>
-<li><strong>Schmale Tabellen.</strong> Auf dem Handy höchstens drei Spalten – auch das ist eine Empfehlung von SAP.</li>
+<li><strong>Schmale Tabellen.</strong> Ab der vierten Spalte muss man auf dem Handy seitlich scrollen – darauf weist auch SAP hin.</li>
+<li><strong>Nichts fragen, was das System schon weiß.</strong> Datum, Uhrzeit, Techniker und Gerät stehen schon am Einsatz.</li>
 <li><strong>Nur fragen, was zutrifft.</strong> Wer „keine Leckage“ ankreuzt, will danach keine fünf Fragen zur Leckage sehen.</li>
 <li><strong>Intern und extern trennen.</strong> Der Kunde bekommt das Ergebnis, nicht die Notizen.</li>
 </ol>
@@ -230,7 +231,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </tr>
 </tbody>
 </table></div>
-<p>Sieben Fragen, jede mit einem Abnehmer. Fragen, die niemand braucht, stehen nicht drin.</p>
+<p>Sieben Fragen, jede mit einem Abnehmer. Was niemand braucht, steht nicht drin.</p>
 <h3 id="vom-formular-zum-nachweis">Vom Formular zum Nachweis</h3>
 <p>Der Unterschied zum Papier: Die Antworten liegen als Daten vor, nicht nur als PDF. Damit lässt sich arbeiten.</p>
 <ul>

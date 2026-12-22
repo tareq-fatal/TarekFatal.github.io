@@ -8,7 +8,7 @@
 <meta name="author" content="Tarek Fatal">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a1624">
+<meta name="theme-color" content="#0e1319">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://tarekfatal.com/artikel/vom-anruf-bis-zur-rechnung/">
 <link rel="alternate" type="application/rss+xml" title="Artikel von Tarek Fatal" href="/artikel/feed.xml">
@@ -152,6 +152,33 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .list{max-width:1080px;margin:0 auto;padding:0 max(5vw,28px)}
 .cards>li[hidden]{display:none}
 @media print{.progress,.share,.related,.skip,header.top nav{display:none}body{background:#fff;color:#000}}
+</style>
+<style id="farbe">
+/* Zweite Farbe Bernstein, ruhiger Hintergrund (16.12.2026). Zurück zum alten Blau: diesen Block löschen. */
+:root{--accent:#f2bd6b;--btn:#f2bd6b;--btn-ink:#1c1505}
+.hero .btn,.contact .btn,.kfab,.sb-play,.lang button[aria-pressed=true],.pad #b-jump,.pad #b-fplay,.avatar{color:#1c1505}
+.head>h2::before,#certs .cols>div:first-child>h2::before,#play .gh::before,#contact h2::before{color:#f2bd6b}
+.arts li::before{background:linear-gradient(90deg,#f2bd6b,transparent 80%)}
+.rail-l a[aria-current=location]{background:#f2bd6b;color:#1c1505}
+.hz-go{background:#f2bd6b;color:#1c1505}
+.pmore:hover{background:rgba(242,189,107,.1)}
+.btn{background:#f2bd6b;color:#1c1505}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{border-color:#f2bd6b}
+.filter a[aria-current]{border-color:#f2bd6b;background:#f2bd6b;color:#1c1505}
+.filter a:hover{border-color:#f2bd6b}
+.card::before{background:linear-gradient(90deg,#f2bd6b,transparent 80%)}
+.card:hover{border-color:#f2bd6b}
+.progress i{background:linear-gradient(90deg,rgba(242,189,107,.5),#f2bd6b)}
+.top nav a[aria-current]{color:#f2bd6b}
+ul.checklist input:checked{border-color:#f2bd6b;background:#f2bd6b}
+#tf-rahmen{border-color:rgba(242,189,107,.30);box-shadow:0 0 0 100vmax var(--aussen,#050c16),0 0 22px rgba(242,189,107,.06)}
+#tf-rahmen::before{background:radial-gradient(240px circle at var(--mx,-9999px) var(--my,-9999px),rgba(242,189,107,.95),rgba(242,189,107,0) 70%)}
+#tf-rahmen::after{background:linear-gradient(180deg,rgba(242,189,107,0) 3%,rgba(242,189,107,.8) 24%,rgba(242,189,107,.8) 76%,rgba(242,189,107,0) 97%) left/2px 100% no-repeat,linear-gradient(180deg,rgba(242,189,107,0) 3%,rgba(242,189,107,.8) 24%,rgba(242,189,107,.8) 76%,rgba(242,189,107,0) 97%) right/2px 100% no-repeat}
+#tf-sig{color:rgba(242,189,107,.6)}
+
+:root{--bg:#0e1319;--ink:#eceff3;--muted:#aab3bd;--line:#27313c;--soft:#141b24;--hero:#10171f;--mist:#bcc6d0;--hline:#2c3947;--thread:#3a4a5c;--code:#090d12;--aussen:#06080b}
+.hero,.contact{background:radial-gradient(1000px 640px at 0% 18%,rgba(242,189,107,.07),transparent 62%),radial-gradient(1000px 640px at 100% 82%,rgba(143,211,255,.05),transparent 62%),linear-gradient(90deg,transparent calc(50% - 900px),var(--hero) calc(50% - 730px),var(--hero) calc(50% + 730px),transparent calc(50% + 900px)),radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.6px) 0 0/24px 24px,var(--hero)}
 </style>
 </head>
 <body>

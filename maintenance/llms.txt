@@ -36,15 +36,26 @@ Developer for SAP Business One, SAP FSM and AI. On tarekfatal.com he writes prac
 
 ## Was ich kann
 
-- Add-ons für SAP Business One (C#/.NET, Service Layer, DI API und UI API)
-- SAP Business One mit SAP FSM verbinden (Cloud Connector, Query API und Data API)
-- E-Rechnung: XRechnung und ZUGFeRD erzeugen, einlesen und prüfen
+### SAP Business One (seit 2018)
+
+- Add-ons entwickeln: C#/.NET, Service Layer, DI API und UI API
+- Installation und Support: Installieren und betreuen, 1st- und 2nd-Level-Support
 - Server-Migrationen: SAP Business One und SQL Server auf neue Server umziehen
+- E-Rechnung: XRechnung und ZUGFeRD erzeugen, einlesen und prüfen
+
+### SAP FSM (seit 2021)
+
+- Plattform betreuen: 1st- und 2nd-Level-Support, vom Admin-Portal bis zur App der Techniker
+- Stammdaten und Business Rules: Pflegen, anpassen und Fehler finden – auch bei Layouts
+- Mit SAP Business One verbinden: Cloud Connector und seine Warteschlange, Query API und Data API
+- Eigene Web-Apps: Für alles, was die Smartphone-App nicht kann – auch offline
+
+### Daten und KI
+
 - SQL Server und T-SQL: Abfragen, Stored Procedures und SQL-Agent-Jobs
 - Berichte und Dashboards: Crystal Reports, Power BI und WPF
-- Web-Apps für den Außendienst, offlinefähig (JavaScript, Cloudflare Workers)
-- KI anbinden: eigene MCP-Schnittstellen und KI-Agenten
-- Installation und Support von SAP Business One, 1st- und 2nd-Level-Support
+- Abläufe automatisieren: Was sich wiederholt, läuft im Hintergrund: C#, SQL und Python
+- KI anbinden: Eigene MCP-Schnittstellen und KI-Agenten
 
 ## Zertifikate
 

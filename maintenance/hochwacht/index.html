@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Hochwacht</title>
+<meta name="fassung" content="36f09341e9">
+<meta name="description" content="Verteidige die Stadt in den Bergen. Auch als Duell gegen einen Freund, jeder an seinem Gerät. Ohne Konto, ohne App, ohne Werbung.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Hochwacht">
+<meta property="og:description" content="Verteidige die Stadt in den Bergen. Auch als Duell gegen einen Freund, jeder an seinem Gerät. Ohne Konto, ohne App, ohne Werbung.">
+<meta property="og:url" content="https://tarekfatal.com/hochwacht/">
+<meta property="og:image" content="https://tarekfatal.com/hochwacht/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141a38">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<link rel="manifest" href="hochwacht.webmanifest">
+<style>
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/lilita-one-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(schrift/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(schrift/nunito-latin-900-normal.woff2) format('woff2')}
+:root{color-scheme:light;--ink:#141a38;--papier:#fffaf0;--papier2:#f3ead8;--karte:#fff;--leise:#4c5376;--gelb:#ffc62e;--gelb2:#ffdc6b;--blau:#3a8cff;--blauT:#1a4fae;--himmel:#dcefff;--rot:#e5432a;--rotT:#b3280f;--gruen:#2f9e52;--gold:#ffb81f;--r:16px;--so:env(safe-area-inset-top,0px);--su:env(safe-area-inset-bottom,0px);--titel:'Lilita One','Arial Rounded MT Bold','Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#8cc8f2;color:var(--ink);font:800 16px/1.35 'Nunito',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--blau);outline-offset:3px}
+[hidden]{display:none!important}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3,p{margin:0;font-weight:inherit}h2,h3{font-family:var(--titel);font-weight:400;letter-spacing:.01em}
+svg{flex:none}
+/* ---------- Knöpfe: dicker Rand, Kante unten, wie die Figuren im Spiel ---------- */
+.knopf,.modus,.klein4 button,.neben,.rund,.bau,.zeile,.schalter,.wahl3 button,#pause{border:3px solid var(--ink);border-radius:var(--r);background:var(--karte);box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.knopf:active:not(:disabled),.modus:active,.klein4 button:active,.neben:active,.rund:active:not(:disabled),.zeile:active:not(:disabled),.wahl3 button:active,#pause:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.knopf{min-height:54px;padding:8px 18px;font-family:var(--titel);font-weight:400;font-size:19px;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.knopf.haupt,.modus.haupt{background:linear-gradient(var(--gelb2),var(--gelb) 60%)}
+.knopf:disabled{background:#e4dccb;color:#50567a;box-shadow:0 2px 0 var(--ink)}
+/* ---------- Start ---------- */
+#start{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--so) + 20px) 14px calc(var(--su) + 16px)}
+.logo{text-align:center;font-family:var(--titel);font-size:clamp(50px,17.5vw,92px);line-height:.95;color:#fff;position:relative;isolation:isolate;filter:drop-shadow(0 6px 0 var(--ink))}
+/* dunkler Rand: dieselbe Schrift noch einmal dahinter */.logo::before,#banner b::before{content:attr(data-t);position:absolute;left:0;right:0;top:0;z-index:-1;color:var(--ink);-webkit-text-stroke:var(--rand,12px) var(--ink)}
+.logo span{color:var(--gelb)}
+.spruch{align-self:center;margin-top:12px;padding:5px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--papier);font-weight:800;font-size:16px;line-height:1.25;text-align:center}
+#start .unten{margin:auto auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;width:100%;max-width:460px}
+.modus{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px;text-align:left;padding:4px 10px 4px 4px;min-height:78px;position:relative}
+.modus canvas{width:62px;height:62px}.modus b{font-family:var(--titel);font-weight:400;font-size:20px;display:block;line-height:1.1}.modus span{font-size:14px;color:var(--leise);display:block;line-height:1.2}
+.modus.haupt span{color:#4a3a05}.modus i{position:absolute;right:-6px;top:-17px;font-style:normal;font-size:14px;line-height:1;padding:5px 9px;border:3px solid var(--ink);border-radius:99px;background:var(--papier)}.modus i:empty{display:none}
+.modus.breit{grid-column:1/-1}.modus#mWacht{grid-column:1/-1;min-height:88px;padding-left:8px}.modus#mWacht canvas{width:76px;height:76px}.modus#mWacht b{font-size:26px}.modus#mWacht span{font-size:15.5px}
+.klein4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.klein4 button{min-height:58px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;position:relative}
+.klein4 svg,.rund svg{width:24px;height:24px}
+.klein4 .punkt{position:absolute;top:-6px;right:-4px;width:18px;height:18px;border:3px solid var(--ink);border-radius:50%;background:var(--rot)}
+/* ---------- Anzeige im Spiel ---------- */
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+#oben{position:absolute;left:0;right:0;top:0;padding:calc(var(--so) + 8px) 8px 0;display:flex;gap:6px;align-items:stretch;pointer-events:none!important}#oben>*{pointer-events:auto}
+.feld{min-height:48px;border:3px solid var(--ink);border-radius:99px;background:var(--papier);padding:2px 13px 2px 3px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--ink)}
+.feld>svg{width:36px;height:36px}.feld div{display:flex;flex-direction:column;line-height:1;white-space:nowrap}.feld small{font-size:13px;line-height:1;color:var(--leise)}.feld b{font-family:var(--titel);font-weight:400;font-size:20px;line-height:1.05}
+#eDazu,#pDazu,#pOben{display:grid;gap:12px}#pDazu:empty,#pOben:empty{display:none}
+#fLeben.wenig{background:#ffc9bd;animation:stoss .4s}@keyframes stoss{30%{transform:scale(1.14)}}
+#pause{margin-left:auto;min-width:58px;min-height:48px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;box-shadow:0 3px 0 var(--ink)}#pause svg{width:19px;height:19px}
+#unten{position:absolute;left:0;right:0;bottom:0;padding:0 8px calc(var(--su) + 10px);display:grid;gap:9px}
+#reihe{display:flex;gap:8px;align-items:stretch}
+#welle{flex:1;min-height:58px;padding:5px 8px 5px 14px;justify-content:space-between;text-align:left;font-size:20px}
+#welle .vor{display:flex;gap:1px 7px;align-items:center;font:800 14px/1 'Nunito',sans-serif;flex-wrap:wrap;justify-content:flex-end;max-width:60%;padding:2px 9px 2px 5px;border-radius:12px;background:rgba(255,255,255,.72)}#welle .vor:empty{display:none}
+#welle .vor span{display:flex;align-items:center}#welle canvas{width:30px;height:30px}
+#welle.laeuft{background:var(--papier);color:var(--ink);box-shadow:0 2px 0 var(--ink);opacity:1}
+.neben{min-width:62px;min-height:58px;font-size:13.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:2px 6px}
+.neben b{font-family:var(--titel);font-weight:400;font-size:21px;line-height:1}.neben svg{width:25px;height:25px}.neben[aria-pressed=true]{background:var(--himmel)}
+#leiste{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:8px 2px 6px;margin:-8px -2px -6px;touch-action:pan-x}#leiste::-webkit-scrollbar{display:none}
+.bau{flex:none;width:78px;min-height:98px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1px 2px 5px;line-height:1.05;background:linear-gradient(#e9f4ff,#fff 62%);position:relative}
+.bau canvas{width:62px;height:62px;margin:-3px 0 -3px}.bau span{font-size:14px}.bau i{font-style:normal;font-family:var(--titel);font-size:16px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:3px;margin-top:1px}
+.bau i::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.bau[aria-pressed=true]{background:linear-gradient(var(--gelb2),var(--gelb));transform:translateY(-6px);box-shadow:0 10px 0 var(--ink)}.bau.arm i{color:var(--rotT)}.bau.arm canvas{opacity:.5}
+.bau.zu{background:#d9d6d0;box-shadow:0 2px 0 var(--ink)}.bau.zu canvas{filter:grayscale(1) opacity(.45)}.bau.zu i{font:800 13px/1.1 'Nunito',sans-serif;color:#3d4363}.bau.zu i::before{display:none}
+.trenner{flex:none;align-self:stretch;writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;width:26px;margin:2px 0;border-radius:9px;background:rgba(16,22,56,.72);color:#fff;font:800 13px/1 'Nunito',sans-serif;letter-spacing:.2px}
+.knopf.trupp{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-content:end;gap:0;padding:2px 2px 6px;font-size:clamp(13.5px,4vw,16px);letter-spacing:-.2px;line-height:1.05;min-height:112px}#info .tasten .knopf.trupp{font-size:clamp(13.5px,4vw,16px);padding:2px 2px 6px}.knopf.trupp canvas{width:62px;height:62px;margin:-2px 0 -4px}.knopf.trupp i{font-style:normal;font-family:var(--titel);font-size:17px;display:flex;align-items:center;gap:4px;margin-top:2px}.knopf.trupp i::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}.knopf.trupp i.arm{color:var(--rotT)}
+.karte[aria-pressed=true]{background:linear-gradient(var(--gelb2),var(--gelb))}#liL .karte b{padding:6px 8px 8px;font-size:16.5px}/* Was gewählt ist und der Startknopf bleiben beim Rollen unten stehen */#liFuss{position:sticky;bottom:calc(-1*(var(--su) + 20px));z-index:1;display:grid;gap:9px;margin:0 -16px calc(-1*(var(--su) + 20px));padding:10px 16px calc(var(--su) + 16px);background:var(--papier);border-top:3px solid var(--ink)}#liFuss p{font-size:15.5px;line-height:1.3}#liFuss b{font-family:var(--titel);font-weight:400;font-size:18px;display:block}@media (max-height:620px){#liFuss p{display:none}}@media (max-height:480px) and (orientation:landscape){#bListe{grid-template-columns:1fr 1fr;gap:9px 14px}#bListe>*{grid-column:1/-1}#bListe>#liWer{grid-column:1}#bListe:has(>#liStufe[hidden])>#liWer{grid-column:1/-1}#bListe>#liStufe{grid-column:2}#liText{font-size:15px}#liFuss{padding-top:8px}}
+.karte{position:relative}.karte.neu::after{content:"Neu";position:absolute;top:7px;right:7px;padding:1px 8px 2px;border:2px solid var(--ink);border-radius:9px;background:var(--gelb);color:var(--ink);font:800 13px/1.2 'Nunito',sans-serif}
+/* gerade freigeschaltet */.bau.neu::after{content:"Neu";position:absolute;top:3px;right:3px;padding:1px 6px 2px;border:2px solid var(--ink);border-radius:9px;background:var(--gelb);color:var(--ink);font:800 12px/1.2 'Nunito',sans-serif}
+#info{border:3px solid var(--ink);border-radius:20px;background:var(--papier);padding:10px 12px 14px;display:grid;gap:10px;box-shadow:0 4px 0 var(--ink)}
+#info .kopf{display:flex;gap:10px;align-items:center}#info .kopf canvas{width:64px;height:64px;flex:none;margin:-6px 0}#info h3{font-size:20px;line-height:1.1}#info p{font-size:15px;color:var(--leise);line-height:1.25}
+.kopf>.zu{border:3px solid var(--ink);border-radius:50%;background:var(--karte);font-family:var(--titel);display:grid;place-items:center;flex:none;padding:0}
+#info .zu{margin-left:auto;align-self:flex-start;width:46px;height:46px;font-size:22px}
+#info .tasten{display:grid;grid-template-columns:1fr 1fr;gap:9px}#info .tasten .knopf{min-height:50px;font-size:17px;padding:5px 8px}#info .tasten .breit{grid-column:1/-1}/* Vier Truppen zur Wahl: zwei und zwei, Bild links, damit die Namen Platz haben */#info .tasten.vier .knopf.trupp{grid-template:auto auto/52px 1fr;justify-items:start;align-content:center;align-items:center;column-gap:5px;min-height:62px;padding:3px 6px 5px 3px;font-size:16px}.vier .knopf.trupp canvas{grid-row:1/3;width:52px;height:52px;margin:0}@media(max-width:359px){#info .tasten.vier .knopf.trupp{font-size:14px;min-height:52px;grid-template-columns:38px 1fr;column-gap:4px;padding:2px 3px 4px 2px}.vier .knopf.trupp canvas{width:38px;height:38px}}
+#rechts,#links{position:absolute;right:8px;display:grid;gap:9px;bottom:calc(var(--su) + 210px);justify-items:end}#links{right:auto;left:8px}
+/* Bereit: der Knopf leuchtet einmal auf und bleibt warm */
+#kSchlag.bereit{background:linear-gradient(#ffd9c9,#ffb59a)}#kSchwarm.bereit{background:linear-gradient(#d9f4ff,#9fe0fb)}#links .bereit{animation:bereit .5s cubic-bezier(.3,1.8,.5,1)}@keyframes bereit{0%{transform:scale(.86)}60%{transform:scale(1.1)}}
+#pip{position:absolute;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);overflow:hidden;pointer-events:none!important;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 50% 50%/22px 2px no-repeat,linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 50% 50%/2px 22px no-repeat;animation:pip .22s cubic-bezier(.3,1.5,.5,1)}@keyframes pip{from{transform:scale(.4)}}
+#pip span{position:absolute;left:5px;bottom:4px;padding:1px 8px;border-radius:99px;background:rgba(20,26,56,.86);color:#fff;font-size:13px;line-height:1.3;white-space:nowrap}
+#pip.aus{background:repeating-linear-gradient(0deg,#e9ecf5 0 2px,#8d93ad 2px 3px,#f7f8fc 3px 6px,#6d7391 6px 7px);animation:rausch .12s steps(3) infinite}@keyframes rausch{to{background-position:0 17px}}
+#serie{position:absolute;right:10px;top:calc(var(--so) + 78px);text-align:right;transform-origin:100% 0;pointer-events:none!important;animation:serie .28s cubic-bezier(.2,2,.4,1)}@keyframes serie{from{transform:scale(1.5)}}
+#serie b{display:inline-block;font-family:var(--titel);font-weight:400;font-size:36px;line-height:1;color:var(--ink);background:var(--gelb);border:3px solid var(--ink);border-radius:18px;padding:3px 16px 6px;box-shadow:0 4px 0 var(--ink)}#serie span{display:block;width:max-content;margin:9px 0 0 auto;padding:2px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;line-height:1.35}#serie span:empty{display:none}#serie.fertig b{font-size:21px;padding:6px 16px 8px}
+@media (prefers-reduced-motion:reduce){#pip,#serie,#links .bereit{animation:none}#pip.aus{animation:none}}
+.rund{width:76px;padding:4px 3px;min-height:62px;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;overflow:hidden}
+.rund::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:rgba(20,26,56,.16)}.rund:disabled,.rund.arm{background:#e4dccb;color:#50567a;box-shadow:0 2px 0 var(--ink)}
+.rund small{display:block;font:inherit;font-size:13px;color:inherit;line-height:1.05;white-space:nowrap}.rund[aria-pressed=true]{background:var(--gelb)}.rund small.preis{display:flex;align-items:center;gap:3px}.rund small.preis::before{content:"";width:11px;height:11px;flex:none;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+#kKino{background:#2b2f63;color:#fff}
+/* Zähler einer Herausforderung, links unter der Anzeige. Die Meldungen rücken dann eine Zeile tiefer. */
+#zaehler{position:absolute;left:8px;top:calc(var(--so) + 64px);display:flex;gap:6px;align-items:center;border:3px solid var(--ink);border-radius:99px;background:var(--papier);padding:3px 12px 3px 8px;font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--ink);pointer-events:none!important}#zaehler i{width:15px;height:15px;border:2.500px solid var(--ink);border-radius:50%;background:#e9e2d2}#zaehler.da i{background:var(--gold)}#zaehler:not([hidden])~#meld,#warnung:not([hidden])~#meld{top:calc(var(--so) + 104px)}
+#meld{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--so) + 68px);max-width:min(360px,calc(100% - 24px));width:max-content;padding:7px 16px;border:3px solid var(--ink);border-radius:18px;background:var(--papier);font-size:16px;line-height:1.3;text-align:center;text-wrap:balance;pointer-events:none!important;box-shadow:0 3px 0 var(--ink)}
+#tipp{position:absolute;left:8px;right:8px;top:calc(var(--so) + 66px);max-width:440px;margin:0 auto;border:3px solid var(--ink);border-radius:20px;background:var(--himmel);padding:10px 12px 14px;display:grid;gap:10px;box-shadow:0 4px 0 var(--ink)}
+#tipp p{font-size:16px;line-height:1.3}#tipp b{color:var(--blauT)}#tipp div{display:grid;grid-template-columns:1fr 1fr;gap:9px}#tipp .knopf{min-height:48px;font-size:17px;padding:4px 8px}
+#lupe{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--su) + 210px);padding:4px 12px;border:3px solid var(--ink);border-radius:99px;background:var(--himmel);font-size:14px;pointer-events:none!important}
+/* Wellen-Banner und Alarm */
+#banner{position:absolute;left:0;right:0;top:27%;text-align:center;pointer-events:none!important;font-family:var(--titel);animation:banner 2.6s cubic-bezier(.2,1.4,.4,1) both}
+#banner b{display:block;font-weight:400;font-size:clamp(46px,15vw,84px);line-height:1;color:#fff;position:relative;isolation:isolate;--rand:11px;filter:drop-shadow(0 5px 0 var(--ink))}
+#banner span{display:inline-block;margin-top:10px;padding:4px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--gelb);font-size:19px;line-height:1.2}#banner span:empty{display:none}
+@keyframes banner{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+#alarm{position:absolute;inset:0;pointer-events:none!important;box-shadow:inset 0 0 90px 24px rgba(235,52,20,.75);animation:alarm 2.8s ease-in-out both}@keyframes alarm{0%,34%,68%,100%{opacity:0}17%,51%,84%{opacity:1}}
+/* ---------- Kino ---------- */
+#kino{position:fixed;inset:0;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+#kino .balken{background:#05070f;padding:calc(var(--so) + 10px) 14px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:15px;min-height:56px}
+#kino .balken.u{padding:10px 14px calc(var(--su) + 14px);flex-wrap:wrap}
+#kino h2{font-size:21px;line-height:1.1}#kino #kiText{flex:1 1 100%;font-size:17px;min-height:1.35em}
+#kino .knopf{color:var(--ink);flex:1;min-height:50px;font-size:17px;border-color:#fff;box-shadow:none;padding:6px 10px}
+/* ---------- Selbst fliegen ---------- */
+#fhud{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,12,34,0) 55%,rgba(8,12,34,.55) 100%)}
+#fhud .kreuz{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink)}#fhud .kreuz::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;background:#fff;border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
+#fhud.ziel .kreuz{border-color:var(--gelb);transform:scale(.86);transition:transform .15s}
+#fOben{position:absolute;left:8px;right:8px;top:calc(var(--so) + 8px);display:flex;gap:6px;align-items:stretch}
+#fZeit{flex:1;max-width:270px;padding-left:14px}#fZeit i{display:block;height:9px;border-radius:5px;background:#d8d2c4;margin-top:3px;overflow:hidden;width:130px}#fZeit i::after{content:"";display:block;height:100%;width:var(--p,100%);background:var(--gruen)}
+#fAb{pointer-events:auto;margin-left:auto;min-height:50px;font-size:17px;padding:6px 14px}
+#fWurf{position:absolute;right:14px;bottom:calc(var(--su) + 86px);pointer-events:auto;min-height:66px;min-width:132px;font-size:19px;padding:8px 16px}#fWurf:disabled{background:#e4dccb;color:#50567a}
+#flugL .zeile canvas{width:60px;height:60px}
+#fText{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--su) + 22px);padding:7px 16px;border:3px solid var(--ink);border-radius:18px;background:var(--papier);font-size:16px;text-align:center;width:max-content;max-width:calc(100% - 24px)}
+#ring{position:fixed;left:0;top:0;width:100px;height:100px;border-radius:50%;border:4px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);opacity:0;pointer-events:none;transition:opacity .15s}#ring i{position:absolute;left:24px;top:24px;width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+/* ---------- Blätter ---------- */
+#schleier{position:fixed;inset:0;background:rgba(16,22,56,.55)}
+.blatt{position:fixed;left:0;right:0;bottom:0;max-height:calc(100% - var(--so) - 20px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--papier);border:3px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;padding:16px 16px calc(var(--su) + 20px);display:grid;gap:13px;align-content:start;outline:0;animation:hoch .24s ease-out}@keyframes hoch{from{transform:translateY(40px);opacity:.4}}
+.blatt .kopf{display:flex;align-items:center;gap:10px}.blatt h2{font-size:29px;line-height:1.05;flex:1}.blatt .zu{width:50px;height:50px;font-size:25px}
+.blatt p{font-size:16.5px;line-height:1.4}.leise{color:var(--leise)}
+.liste{display:grid;gap:11px}
+.zeile{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;padding:8px 14px 8px 10px;min-height:68px}
+.zeile b{display:block;font-family:var(--titel);font-weight:400;font-size:19px;line-height:1.15}.zeile span{display:block;font-size:15px;color:var(--leise);line-height:1.25}
+.zeile[aria-pressed=true]{background:linear-gradient(var(--gelb2),var(--gelb))}.zeile[aria-pressed=true] span{color:#4a3a05}.zeile:disabled{background:#e4dccb;box-shadow:0 2px 0 var(--ink)}.zeile:disabled b{color:#50567a}
+.zeile .st{font-size:19px;color:#a86400;white-space:nowrap;letter-spacing:1px}.zeile[aria-pressed=true] .st{color:var(--ink)}
+.zeile .nr{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--himmel);color:var(--ink);display:grid;place-items:center;font-family:var(--titel);font-size:20px}
+/* Kartenwahl: Kapitel mit Bildkacheln, darunter Sterne und runde Abzeichen für die Herausforderungen */
+#wKapitel{display:grid;gap:22px}.kapitel h3{margin:0}.kapitel p{font-size:15px;margin-bottom:9px}.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px 11px}
+.karte{display:grid;grid-template-rows:auto 1fr auto;text-align:left;padding:0;overflow:hidden;border:3px solid var(--ink);border-radius:18px;background:var(--karte);box-shadow:0 4px 0 var(--ink)}.karte:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.karte img,#kaBild{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#cfe5f5}.karte img{border-bottom:3px solid var(--ink)}#kaBild{border:3px solid var(--ink);border-radius:18px;aspect-ratio:16/9;max-height:34vh}
+.karte b{font-family:var(--titel);font-weight:400;font-size:17.5px;line-height:1.12;padding:7px 10px 0}.karte .reihe{display:flex;justify-content:space-between;align-items:center;padding:2px 10px 8px}.st{color:#a86400;letter-spacing:1px}.karte .st{font-size:17px;line-height:1.2}
+.abz{display:flex;gap:4px}.abz i,.stand i.da{width:15px;height:15px;border:2.500px solid var(--ink);border-radius:50%;background:#e9e2d2}.abz i.da,.stand i.da{background:var(--gold)}
+.stand{display:grid;gap:7px}.stand>div{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:16px}.stand>div>span{display:flex;align-items:center;gap:6px}.stand .st{font-size:19px;line-height:1}.stand .balken{height:13px;border:3px solid var(--ink);border-radius:99px;background:#e9e2d2;overflow:hidden}.stand .balken i{display:block;height:100%;background:var(--gold)}
+.zeil2{display:flex;justify-content:space-between;align-items:center;gap:12px}.zeil2 p{flex:1;min-width:0}.zeil2 .st{font-size:23px;white-space:nowrap;flex:none;letter-spacing:0}.sterne .nr{display:grid;place-items:center;width:74px;height:74px;margin:2px auto;border:3px solid var(--ink);border-radius:50%;background:var(--gold);color:var(--ink);box-shadow:0 4px 0 var(--ink)}.sterne .nr svg{width:46px;height:46px}
+.zeile .nr.da{background:var(--gold)}.zeile .nr svg{width:26px;height:26px}.zeile.auf .st{font:800 15px/1 'Nunito',sans-serif;letter-spacing:0;color:var(--blauT)}
+.wahl3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.gruppe{display:grid;gap:8px}.gruppe>b{font-family:var(--titel);font-weight:400;font-size:18px;line-height:1.2}.gruppe .leise{font-size:15px;line-height:1.3;margin:0}.beschuss .art{font-size:16.5px;line-height:1.3}.beschuss .leise+.art{margin-top:7px}
+#pGrafik button{font-size:16px;padding:0 2px;overflow-wrap:anywhere}
+@media (max-width:350px){#pGrafik button{font-size:13.5px}}.wahl3 button{min-height:52px;font-family:var(--titel);font-size:18px}.wahl3 button[aria-pressed=true]{background:linear-gradient(var(--gelb2),var(--gelb))}
+.schalter{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 14px;text-align:left;width:100%}
+.schalter b{display:block;font-family:var(--titel);font-weight:400;font-size:18px;line-height:1.2}.schalter span{display:block;font-size:15px;color:var(--leise);line-height:1.25}
+.schalter i{flex:none;width:58px;height:34px;border-radius:17px;background:#cfc8b8;border:3px solid var(--ink);position:relative}.schalter i::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ink);transition:transform .15s}
+.schalter[aria-checked=true] i{background:var(--gruen)}.schalter[aria-checked=true] i::after{transform:translateX(24px)}
+.sterne{font-size:62px;line-height:1;color:var(--gold);letter-spacing:4px;text-align:center;-webkit-text-stroke:3px var(--ink)}.sterne i{font-style:normal;color:#cfc8b8}
+.zahlen{display:grid;grid-template-columns:1fr auto;gap:5px 16px;font-size:16.5px;padding:12px 14px;border-radius:var(--r);background:var(--papier2)}.zahlen b{font-family:var(--titel);font-weight:400;font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.buch{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:8px 14px 8px 8px;border-radius:var(--r);background:var(--papier2)}.buch canvas{width:84px;height:84px;border-radius:12px;background:linear-gradient(#cfe7ff,#f3faff)}.buch b{font-family:var(--titel);font-weight:400;font-size:19px;display:block;line-height:1.15;hyphens:auto;overflow-wrap:break-word}.buch div{min-width:0}.buch span{font-size:15px;color:var(--leise);display:block;line-height:1.3}.buch em{font-style:normal;font-size:14px;color:var(--blauT);display:block}
+.blatt h3{font-size:21px;margin-top:4px}
+/* ---------- Feldzug der Strategie: Kapitel, Blatt zum Einsatz, Ziele ---------- */
+/* Die Kopfzeile bleibt beim Rollen stehen, damit Titel und Schließen immer da sind */.blatt>.kopf:first-child{position:sticky;top:-16px;z-index:3;margin:-16px -16px -3px;padding:16px 16px 8px;background:var(--papier);box-shadow:0 -6px 0 var(--papier)}
+#fzKapitel{display:grid;gap:24px}#fzKapitel .karten{grid-template-columns:repeat(auto-fill,minmax(144px,1fr))}
+.karte.einsatz u{position:absolute;left:7px;top:7px;min-width:30px;height:30px;padding:0 6px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:99px;background:var(--himmel);font-family:var(--titel);font-size:16px;line-height:1;text-decoration:none}
+.karte.dran{background:linear-gradient(var(--gelb2),var(--gelb))}.karte.dran .st{color:var(--ink)}.karte.dran::after{content:"Als Nächstes";position:absolute;top:7px;right:7px;padding:3px 9px;border:2.500px solid var(--ink);border-radius:99px;background:var(--gelb);font:800 13px/1.2 'Nunito',sans-serif}
+#ezBild{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:32vh;object-fit:cover;border:3px solid var(--ink);border-radius:18px;background:#cfe5f5}
+.ziel{display:grid;gap:1px;padding:9px 14px 11px;border:3px solid var(--ink);border-radius:var(--r);background:var(--himmel)}.ziel b{font-size:14px;color:var(--blauT)}.ziel span{font-size:17.500px;line-height:1.3}
+.ziele{display:grid;gap:9px}.ziele>div{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;font-size:16px;line-height:1.3}.ziele i{width:28px;height:28px;border:2.500px solid var(--ink);border-radius:50%;background:#e9e2d2;display:grid;place-items:center}
+.ziele .da i,.ziele .neu i{background:var(--gold)}.ziele .weg{color:var(--leise)}.ziele .weg i{background:#d9d6d0}.ziele .neu i{animation:serie .4s cubic-bezier(.2,2,.4,1)}.ziele>div>b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gruppe>b.zeil2 .st{font-size:20px}
+.fuss{position:sticky;bottom:calc(-1*(var(--su) + 20px));z-index:2;margin:0 -16px calc(-1*(var(--su) + 20px));padding:10px 16px calc(var(--su) + 16px);background:var(--papier);border-top:3px solid var(--ink);display:grid}
+#liStufe{grid-template-columns:repeat(4,1fr);gap:7px}#liStufe button{font-size:17px}
+/* Im Spiel: links das Ziel mit seinem Fortschritt, rechts die Warnung vor dem Blitzangriff */
+#zaehler{overflow:hidden;isolation:isolate}#zaehler::before{content:"";position:absolute;inset:0;z-index:-1;width:var(--p,0%);background:rgba(255,184,31,.5)}#zaehler.eng::before{background:rgba(229,67,42,.4)}
+#warnung{position:absolute;right:8px;top:calc(var(--so) + 64px);display:flex;align-items:center;border:3px solid var(--ink);border-radius:99px;background:var(--papier);padding:3px 13px;font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--ink);pointer-events:none!important}#warnung.jetzt{background:var(--rotT);color:#fff}@media(max-width:374px){#zaehler,#warnung{font-size:13px}#zaehler{padding:3px 9px 3px 6px;gap:4px}#warnung{padding:3px 9px}}@media(max-width:339px){#zaehler,#warnung{font-size:12.5px}}@media(min-width:700px) and (max-width:900px){#zaehler,#warnung{font-size:13.5px}}
+#kLandung[aria-pressed=true]{background:var(--gelb)}
+/* ---------- Querformat und breite Schirme ---------- */
+@media (min-aspect-ratio:21/20){
+  #unten{left:auto;top:calc(var(--so) + 8px);width:300px;padding:0 10px 10px 0;align-content:end;overflow:hidden auto;scrollbar-width:none}
+  #reihe{flex-wrap:wrap}#welle{flex:1 1 100%;min-height:52px}#reihe .neben{flex:1;min-height:46px;flex-direction:row;gap:6px}#info .kopf canvas{display:none}#info h3{overflow-wrap:anywhere}
+  #leiste{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;gap:5px}
+  /* Am Meer gibt es mehr Stände als Platz: vier nebeneinander, der Rest lässt sich hochschieben */#leiste.viele{grid-template-columns:repeat(4,1fr);max-height:max(158px,calc(100vh - 168px));overflow-y:auto;overflow-x:hidden;touch-action:pan-y;padding:8px 3px 8px}#leiste.viele .bau[aria-pressed=true]{transform:none;box-shadow:0 4px 0 var(--ink)}
+  .bau{width:auto;min-height:70px;padding:0 0 3px}.bau canvas{width:42px;height:42px;margin:-3px 0}.bau span{font-size:13px;letter-spacing:-.2px}.bau span.lang{font-size:12px;letter-spacing:-.5px}.bau i{font-size:13.5px}
+  #info .tasten .knopf.trupp{font-size:14px;letter-spacing:-.3px}#info .tasten.vier .knopf.trupp{font-size:13.5px;letter-spacing:-.2px;grid-template-columns:38px 1fr;column-gap:4px;padding:3px 2px 5px 2px}.vier .knopf.trupp canvas{width:38px;height:38px}
+  /* Im Duell steht über jeder Gruppe, wozu sie gut ist. Für das Wort „Neu“ sind die Knöpfe hier zu klein, ein Punkt genügt */.trenner{grid-column:1/-1;width:auto;height:20px;margin:0;writing-mode:horizontal-tb;transform:none}#leiste.gruppen{max-height:max(158px,calc(100vh - 176px));overflow:hidden auto;touch-action:pan-y;padding:8px 5px 8px;margin:-8px -5px -6px}#leiste.gruppen .bau{min-height:74px}#leiste.gruppen .bau.neu::after{content:"";top:-5px;right:-4px;width:15px;height:15px;padding:0;border-radius:50%}
+  #meld,#zaehler{left:calc(50% - 150px)}#zaehler{transform:translateX(-50%)}#warnung{right:316px}#tipp{right:314px}#banner{right:300px}
+  #rechts{right:316px;bottom:10px;display:flex}#links{bottom:10px}#lupe{bottom:86px;left:calc(50% - 150px)}#oben{right:306px}#serie{right:312px}
+  .blatt{left:50%;right:auto;transform:translateX(-50%);width:min(580px,100%);border-bottom:3px solid var(--ink);border-radius:28px;bottom:10px;max-height:calc(100% - 20px);animation:none}
+  #start{flex-direction:row;align-items:center;gap:20px;padding-left:calc(env(safe-area-inset-left,0px) + 20px)}#start .kopf0{flex:1;align-self:flex-start}.logo{font-size:clamp(44px,11vw,120px)}#start .unten{margin:auto 0 0;width:min(44vw,440px)}
+  #kino #kiText{flex:1}#kino .knopf{flex:0 1 auto}
+}
+@media (max-width:430px){.feld{padding-right:10px;gap:5px;flex:none}.feld>svg{width:32px;height:32px}.feld b{font-size:18.5px}#oben{gap:5px;padding-left:6px;padding-right:6px}}
+@media (max-width:360px){#oben{gap:3px;padding-left:4px;padding-right:4px}.feld{padding:2px 7px 2px 2px;gap:3px}.feld>svg{width:25px;height:25px}.feld b{font-size:16.5px}#pause{min-width:49px;padding:0 2px}.knopf{font-size:17px;padding:8px 10px}#welle{padding:5px 6px 5px 10px;font-size:18px}.neben{min-width:54px}.modus{gap:0 4px;padding-right:4px}.modus canvas{width:42px;height:42px}.modus b{font-size:16.5px}.modus i{top:-22px}.modus#mWacht b{font-size:22px}.klein4{gap:5px}.klein4 button{font-size:13px;letter-spacing:-.4px;border-width:2px}.spruch{font-size:14px;padding:4px 12px}}
+/* Hochformat: Alle Einsätze stehen in einer Reihe über dem Wellenknopf. So verdecken sie weder Feld noch Fahrrinne. Beim Bauen und Auswählen treten sie ganz zurück. */@media (max-aspect-ratio:21/20){#links,#rechts{display:flex;align-items:stretch;gap:4px}#links{left:6px}#rechts{right:6px}.rund{width:min(84px,calc((100vw - 34px)/6));padding:4px 0;min-height:60px;letter-spacing:-.45px}@media (max-width:420px){.rund{letter-spacing:-.8px;border-width:2.500px}.rund small{letter-spacing:-.6px}}@media (max-width:374px){.rund{font-size:12px}}@media (max-width:340px){.rund{font-size:11px;letter-spacing:-.9px}}#rechts.still,#links.still{display:none}}@media (max-width:360px){#serie b{font-size:30px}}
+@media (max-height:420px){.logo{font-size:44px;--rand:9px}.spruch{display:none}.modus,.modus#mWacht{min-height:58px}.modus canvas,.modus#mWacht canvas{width:48px;height:48px}.klein4 button{min-height:50px}#start{padding-top:12px;padding-bottom:12px}#start .unten{gap:9px 8px}}
+@media (max-height:600px) and (max-aspect-ratio:21/20){.logo{font-size:48px;--rand:10px}.spruch{margin-top:8px}.modus{min-height:66px}.modus canvas{width:50px;height:50px}.modus#mWacht{min-height:72px}.modus#mWacht canvas{width:60px;height:60px}#start{padding-top:calc(var(--so) + 12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#alarm{display:none}}
+/* ---------- Zu zweit an einem Handy: unten Blau, oben Rot. Die obere Hälfte steht auf dem Kopf. ---------- */
+#zwei{position:fixed;inset:0;pointer-events:none}
+.zsp{position:absolute;left:0;right:0;width:min(100%,540px);margin:0 auto;padding:0 6px;display:grid;gap:6px}.zsp>*{pointer-events:auto}
+#zA{bottom:calc(var(--su) + 8px)}#zB{top:calc(var(--so) + 8px);transform:rotate(180deg)}
+.zzeile{display:flex;gap:6px;align-items:stretch}
+.zk,.zgeld,.zzeit{border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);background:var(--karte)}
+.zk{flex:1 1 0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:13px;line-height:1.05;padding:3px 0 4px;position:relative;touch-action:none;transition:transform .08s}
+.zk canvas{width:42px;height:42px;margin:-6px 0 -5px}.zk svg{width:22px;height:22px}
+.zk i{font-style:normal;font-family:var(--titel);font-size:15px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:2px}.zk i::before,.zgeld i{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.s0 .zk{background:linear-gradient(#dcebff,#fff 60%) #fff}.s1 .zk{background:linear-gradient(#ffe0d6,#fff 60%) #fff}
+.zk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:rgba(20,26,56,.16);border-radius:0 0 10px 10px}
+.zk::before{content:"";position:absolute;left:4px;bottom:0;height:4px;width:calc((100% - 8px)*var(--v,0));background:var(--gruen);border-radius:3px}
+#zwei .zk.arm{background:#e4dccb;color:#363b5c}.zk.arm canvas{opacity:.55}.zk:active,.zk.fest{transform:translateY(2px)}
+.zk[data-n]:not([data-n=""]) span::after{content:" " attr(data-n)}
+.zgeld,.zzeit{flex:0 0 auto;min-width:66px;padding:2px 8px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;background:var(--papier)}
+.zzeile.eng{gap:4px}.zzeile.eng .zk{font-size:12.5px;border-width:2.5px}
+.zgeld{gap:5px}.zgeld i{width:17px;height:17px;flex:none}.zgeld b,.zzeit b{font-family:var(--titel);font-weight:400;font-size:20px;line-height:1.05}
+.zstand{flex:none;display:flex;gap:6px}.zzeit{flex-direction:column}.zzeit span{font-size:13px;line-height:1.1;color:var(--leise);white-space:nowrap}.zzeit.knapp b{color:var(--rotT)}
+.zmeld{position:absolute;left:12px;right:12px;bottom:calc(100% + 8px);width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:7px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--papier);font-size:15px;line-height:1.25;text-align:center;text-wrap:balance;box-shadow:0 3px 0 var(--ink);pointer-events:none!important}
+#zPause{position:absolute;right:6px;top:calc(50% - 24px);width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:var(--papier);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink);pointer-events:auto}#zPause svg{width:19px;height:19px}#zPause.oben{top:calc(var(--so) + 8px)}
+#zWarte{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 18px;border:3px solid var(--ink);border-radius:99px;background:var(--papier);white-space:nowrap}
+.zbereit{position:absolute;left:6px;right:6px;bottom:0;border:3px solid var(--ink);border-radius:20px;background:var(--papier);padding:14px 16px 16px;display:grid;gap:12px;box-shadow:0 4px 0 var(--ink)}
+.zbereit h3{font-size:24px;line-height:1.1;color:var(--blauT)}.zbereit h3.s1{color:var(--rotT)}.zbereit p{font-size:15.5px;line-height:1.3;margin-top:4px}
+.zwahl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px}.zwahl .knopf{min-height:52px;font-size:18px}
+.zergebnis{position:absolute;left:12px;right:12px;bottom:calc(100% + 14px);display:grid;gap:4px;justify-items:center;text-align:center;pointer-events:none!important}
+.zergebnis b{font-family:var(--titel);font-weight:400;font-size:38px;line-height:1;padding:6px 20px 9px;border:3px solid var(--ink);border-radius:20px;background:var(--gelb);box-shadow:0 4px 0 var(--ink)}.zergebnis span{padding:4px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px}
+@media (max-height:640px){.zk{min-height:46px}.zk canvas{width:32px;height:32px}.zbereit{padding:10px 12px 12px;gap:8px}.zbereit p{font-size:14px}}
+@media (max-width:430px){.zstand{flex-direction:column;gap:3px;width:98px}.zgeld,.zzeit{flex:1;min-width:0;padding:0 4px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}.zgeld i{width:14px;height:14px}.zgeld b,.zzeit b{font-size:16px}.zzeit{flex-direction:row;gap:5px}.zzeit span{font-size:12.5px}}
+@media (max-width:350px){.zk{font-size:12.5px}.zsp{padding:0 2px}.zzeile{gap:4px}.zzeile.eng{gap:1px}.zzeile.eng .zk{font-size:12px;letter-spacing:-.02em;border-width:2px;border-radius:11px}.zzeile.eng .zk i{font-size:14px;gap:1px}.zzeile.eng .zk i::before{width:10px;height:10px}}
+.wahl3.zwei2{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#liWer{grid-template-columns:repeat(3,minmax(0,1fr))}.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.codezeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:6px}#liCode{min-height:54px;width:100%;border:3px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);font-family:var(--titel);font-size:26px;letter-spacing:.2em;text-align:center;text-transform:uppercase;-webkit-user-select:text;user-select:text}#liCodeT{margin-top:8px;font-size:16px}#liHin{text-decoration:none;color:var(--ink)}.blatt p.code{font-family:var(--titel);font-size:44px;line-height:1.1;letter-spacing:.14em;-webkit-user-select:text;user-select:text}
+/* Warten auf den anderen: ein Punkt, der ruhig atmet */.warte{display:flex;gap:12px;align-items:center;min-height:44px}.warte i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--gruen);border:3px solid var(--ink);animation:atmen 2.4s ease-in-out infinite}@keyframes atmen{50%{transform:scale(.62)}}.warte.schlecht i{background:var(--rot);animation:none}@media (prefers-reduced-motion:reduce){.warte i{animation:none}}
+/* Zwei Bauzeilen. Am Tisch (kurz) ist immer nur eine zu sehen */.zzeile .zmehr{display:none;color:var(--ink)}.zmehr svg{margin:auto}.zsp.kurz .zmehr{display:flex}.zsp.kurz:not(.mehr) .schwer,.zsp.kurz.mehr .grund{display:none}.s0 .zmehr,.s1 .zmehr{background:var(--papier)}
+/* Allein am Gerät und mehr breit als hoch: Bedienfeld rechts neben dem Feld */#zwei.daneben .zsp{left:auto;right:20px;bottom:auto;top:50%;width:380px;margin:0;transform:translateY(-50%);gap:10px}#zwei.daneben .zzeile{gap:8px}#zwei.daneben .zk{min-height:66px}#zwei.daneben .zstand{flex-direction:column;gap:4px;width:112px}#zwei.daneben .zgeld,#zwei.daneben .zzeit{flex:1;border-width:2.5px;border-radius:11px;box-shadow:0 2px 0 var(--ink)}#zwei.daneben .zgeld b,#zwei.daneben .zzeit b{font-size:17px}#zwei.daneben .zzeit{flex-direction:row;gap:6px;padding:0 4px}
+@media (max-height:520px){#zwei.daneben .zsp{width:min(330px,50vw);right:calc(env(safe-area-inset-right,0px) + 8px);gap:7px;top:calc(50% + 24px)}#zwei.daneben .zzeile{gap:5px}#zwei.daneben .zk{min-height:58px}#zwei.daneben .zstand{width:104px}#zwei.daneben .zzeit b{font-size:16px}#zwei.daneben .zzeit{gap:4px;padding:0 2px}}
+@media (orientation:landscape) and (max-height:520px){#zwei:not(.daneben)::after{content:"Dreht das Handy hochkant, dann passt für jeden alles hin.";position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:var(--papier);font-size:19px;pointer-events:auto}}
+#start .recht{grid-column:1/-1;display:flex;justify-content:center;gap:10px;margin:-6px 0 -10px}.recht a{min-height:44px;padding:0 12px;display:flex;align-items:center;color:#fff;font-size:14px;text-underline-offset:3px;text-shadow:0 1px 2px #141a38,0 0 6px #141a38,0 0 10px #141a38}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Spielfeld"></canvas>
+
+<div id="start">
+  <div class="kopf0" style="display:grid;justify-items:center"><h1 class="logo" aria-label="Hochwacht" data-t="Hochwacht">Hoch<span>wacht</span></h1>
+  <p class="spruch">Verteidige die Stadt in den Bergen</p></div>
+  <div class="unten">
+    <button class="modus" id="mFp"><div><b>Flugplatz</b><span id="mFpT">Nur fliegen</span></div><i id="mFpS"></i></button>
+    <button class="modus" id="mDe"><div><b>Einsatz</b><span>Ziele treffen</span></div><i id="mDeS"></i></button>
+    <button class="modus haupt" id="mWacht"><div><b>Feldwacht</b><span id="mWachtT">Türme bauen, Wellen abwehren</span></div><i id="mWachtS"></i></button>
+    <button class="modus breit" id="mEr"><div><b>Eroberung</b><span id="mErT">Neue Welt, eigene Basis</span></div><i id="mErS"></i></button>
+    <button class="modus" id="mStrat"><div><b>Strategie</b><span id="mStratT">Basis und Truppen</span></div><i id="mStratS"></i></button>
+    <button class="modus" id="mDuell"><div><b>Duell</b><span id="mDuellT">KI oder zu zweit</span></div><i id="mDuellS"></i></button>
+    <div class="klein4">
+      <button id="sForsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.500 15h9"/></svg>Forschung<span class="punkt" id="sForschP" hidden></span></button>
+      <button id="sBuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.700-5-2-8-1.500v14c3-.500 6-.200 8 1.500 2-1.700 5-2 8-1.500v-14c-3-.500-6-.200-8 1.500zM12 6v14"/></svg>Handbuch</button>
+      <button id="sTon" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path id="sTonW" d="M15.500 9a4.300 4.300 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span id="sTonT">Ton an</span></button>
+      <button id="sHilfe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01"/></svg>Hilfe</button>
+    </div>
+    <nav class="recht"><a href="/impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></nav>
+  </div>
+</div>
+
+<div id="zwei" hidden><button id="zPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button><p id="zWarte" hidden></p><section class="zsp" id="zB" aria-label="Rot"></section><section class="zsp" id="zA" aria-label="Blau"></section></div>
+<div id="hud" hidden>
+  <div id="alarm" hidden></div>
+  <div id="banner" hidden aria-hidden="true"><b id="bannerT"></b><span id="bannerU"></span></div>
+  <div id="oben">
+    <div class="feld" id="fLeben"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#ffd5cb" stroke="#141a38" stroke-width="2.500"/><path d="M18 27.500S8.500 21.800 8.500 15.600c0-3 2.200-5.100 4.800-5.100 2 0 3.700 1.100 4.700 2.900 1-1.800 2.700-2.900 4.700-2.900 2.600 0 4.800 2.100 4.800 5.100 0 6.200-9.500 11.900-9.500 11.900z" fill="#e5432a" stroke="#141a38" stroke-width="2"/></svg><div><small id="fLebenN">Stadt</small><b id="leben">20</b></div></div>
+    <div class="feld" id="fGeld"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#ffb81f" stroke="#141a38" stroke-width="2.500"/><circle cx="18" cy="18" r="10.500" fill="#ffd95e" stroke="#c98200" stroke-width="2"/><path d="M14 13h8M18 13v10" stroke="#a36400" stroke-width="3" stroke-linecap="round"/></svg><div><small>Taler</small><b id="geld">0</b></div></div>
+    <div class="feld" id="fWelle"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#cfe5ff" stroke="#141a38" stroke-width="2.500"/><path d="M12.500 27V9.500" stroke="#141a38" stroke-width="3" stroke-linecap="round"/><path d="M13.500 10h12l-3.300 4.300 3.300 4.200h-12z" fill="#3a8cff" stroke="#141a38" stroke-width="2" stroke-linejoin="round"/></svg><div><small id="fWelleN">Welle</small><b id="wNr">0 von 20</b></div></div>
+    <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg>Pause</button>
+  </div>
+  <p id="zaehler" hidden><i aria-hidden="true"></i><span id="zaehlerT"></span></p>
+  <p id="warnung" hidden role="status"><span id="warnungT"></span></p>
+  <p id="meld" hidden role="status" aria-live="polite"></p>
+  <div id="tipp" hidden><p id="tippT"></p><div><button class="knopf haupt" id="tippJa">So machen</button><button class="knopf" id="tippNein">Schließen</button></div></div>
+  <div id="lupe" hidden>Zeitlupe</div>
+  <div id="pip" hidden aria-hidden="true"><span id="pipT"></span></div>
+  <div id="serie" hidden aria-hidden="true"><b id="serieN"></b><span id="serieB"></span></div>
+  <div id="rechts">
+    <button class="rund" id="kKarte" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ganze Karte</button>
+    <button class="rund" id="kFlug" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M7.500 8l2.500 2.500h4L16.500 8M7.500 16l2.500-2.500h4l2.500 2.500"/></svg>Selbst fliegen</button>
+    <button class="rund" id="kKino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12.500" height="10.500" rx="2"/><path d="M15.500 11l5.500-3v8.500l-5.500-3"/><circle cx="7" cy="4" r=".6" fill="currentColor"/><circle cx="12" cy="4" r=".6" fill="currentColor"/></svg>Kino</button>
+  </div>
+  <div id="links">
+    <button class="rund" id="kLandung" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h16M11 5v3M5 12.500a5 5 0 0 1 5-4.500h3a6 6 0 0 1 6 6v1H8a3 3 0 0 1-3-2.500zM5 12H2v-2.500M8 18.500h11M10.500 15v3.500M16 15v3.500"/></svg>Landung<small id="kLandungT"></small></button>
+    <button class="rund" id="kDelta" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 17-9-3.500-9 3.500z"/><path d="M12 9.500v7"/></svg>Delta<small id="kDeltaT"></small></button>
+    <button class="rund" id="kSchwarm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M9 5.500h6M5 12v5M2 14.500h6M19 12v5M16 14.500h6M12 14.500v5.500M9 17.500h6"/></svg>Schwarm</button>
+    <button class="rund" id="kSchlag" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/></svg>Artillerie</button>
+    <button class="rund" id="kTrupp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg>Hilfe holen</button>
+  </div>
+  <div id="unten">
+    <div id="reihe">
+      <button class="knopf haupt" id="welle"><span id="welleT">Welle 1 starten</span><span class="vor" id="welleV"></span></button>
+      <button class="neben" id="tempo" aria-label="Tempo"><b id="tempoT">1×</b>Tempo</button>
+      <button class="neben" id="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.800 10.700c.8.7 1.300 1.500 1.300 2.300h5c0-.8.5-1.600 1.300-2.300A6 6 0 0 0 12 3z" fill="#ffc62e"/></svg>KI Tipp</button>
+    </div>
+    <div id="leiste"></div>
+    <div id="info" hidden></div>
+  </div>
+</div>
+
+<div id="kino" hidden>
+  <div class="balken"><h2>Kino</h2><span id="kiStand"></span></div>
+  <div class="balken u"><p id="kiText" role="status" aria-live="off"></p><button class="knopf" id="kiWeiter">Nächste Szene</button><button class="knopf haupt" id="kiAus">Zurück zum Spiel</button></div>
+</div>
+
+<div id="fhud" hidden>
+  <div id="fOben"><div class="feld" id="fZeit"><div><small>Akku</small><b id="fSek">18 s</b><i></i></div></div><button class="knopf" id="fAb">Abbrechen</button></div>
+  <div class="kreuz"></div>
+  <p id="fText">Zieh mit dem Daumen: lenken</p>
+  <button class="knopf haupt" id="fWurf" hidden>Abwerfen</button>
+</div>
+<div id="ring"><i></i></div>
+
+<div id="schleier" hidden></div>
+<section class="blatt" id="bWacht" hidden tabindex="-1" aria-labelledby="hWacht"><div class="kopf"><h2 id="hWacht">Karten</h2><button class="zu" aria-label="Schließen">×</button></div>
+  <button class="knopf haupt" id="wWeiter" hidden></button>
+  <div class="stand"><div><span><b class="st">★</b><span id="wStandK"></span></span><span><i class="da"></i><span id="wStandA"></span></span></div><p class="balken" aria-hidden="true"><i id="wStandB"></i></p></div>
+  <div id="wKapitel"></div></section>
+<section class="blatt" id="bKarte" hidden tabindex="-1" aria-labelledby="hKarte"><div class="kopf"><h2 id="hKarte"></h2><button class="zu" aria-label="Zurück zu allen Karten">×</button></div>
+  <img id="kaBild" alt="" width="480" height="320"><div class="zeil2"><p id="kaText"></p><span class="st" id="kaSterne" role="img"></span></div>
+  <div class="wahl3" id="kaStufe" role="group" aria-label="Schwierigkeit"></div><p class="leise" id="kaStufeT"></p>
+  <button class="knopf haupt" id="kaLos">Einsatz starten</button>
+  <h3>Herausforderungen</h3><p class="leise" id="kaAufT"></p><div class="liste" id="kaAuf"></div></section>
+<section class="blatt" id="bFeld" hidden tabindex="-1" aria-labelledby="hFeld"><div class="kopf"><h2 id="hFeld">Strategie</h2><button class="zu" aria-label="Schließen">×</button></div>
+  <button class="knopf haupt" id="fzLauf" hidden></button><button class="knopf haupt" id="fzWeiter"></button>
+  <div class="gruppe"><div class="wahl3" id="fzStufe" role="group" aria-label="Schwierigkeit"></div><p class="leise" id="fzStufeT"></p></div>
+  <div class="stand"><div><span><b class="st">★</b><span id="fzS"></span></span><span><i class="da"></i><span id="fzP"></span></span></div><p class="balken" aria-hidden="true"><i id="fzB"></i></p></div>
+  <div id="fzKapitel"></div></section>
+<section class="blatt" id="bEinsatz" hidden tabindex="-1" aria-labelledby="hEinsatz"><div class="kopf"><h2 id="hEinsatz"></h2><button class="zu" aria-label="Zurück zu allen Einsätzen">×</button></div>
+  <img id="ezBild" alt="" width="480" height="320"><p id="ezText"></p>
+  <p class="ziel"><b>Dein Ziel</b><span id="ezZiel"></span></p>
+  <div class="gruppe"><div class="wahl3" id="ezStufe" role="group" aria-label="Schwierigkeit"></div><p class="leise" id="ezStufeT"></p></div>
+  <div class="gruppe"><b class="zeil2"><span id="ezSterneN"></span><span class="st" id="ezSterneZ" aria-hidden="true"></span></b><div id="ezSterne"></div></div>
+  <div class="gruppe"><b>Herausforderungen</b><p class="leise">Auf jeder Stufe möglich, auch eine nach der anderen.</p><div id="ezProben"></div></div>
+  <div class="fuss"><button class="knopf haupt" id="ezLos">Einsatz starten</button></div></section>
+<section class="blatt" id="bFrage" hidden tabindex="-1" aria-labelledby="hFrage"><div class="kopf"><h2 id="hFrage"></h2><button class="zu" aria-label="Schließen">×</button></div><p id="frText"></p><button class="knopf haupt" id="frNein"></button><button class="knopf" id="frJa"></button></section>
+<section class="blatt" id="bPause" hidden tabindex="-1" aria-labelledby="hPause"><div class="kopf"><h2 id="hPause">Pause</h2><button class="zu" aria-label="Schließen">×</button></div>
+  <p id="pAuf" hidden></p>
+  <button class="knopf haupt" id="pWeiter">Weiterspielen</button>
+  <div id="pOben"></div>
+  <button class="schalter" id="pAuto" role="switch" aria-checked="false"><div><b>KI spielt mit</b><span id="pAutoT"></span></div><i></i></button>
+  <button class="schalter" id="pFolge" role="switch" aria-checked="false"><div><b>Wellen von allein</b><span>Die nächste Welle startet ohne Knopfdruck.</span></div><i></i></button>
+  <button class="schalter" id="pPip" role="switch" aria-checked="true"><div><b>Drohnenbild</b><span>Ein kleines Fenster zeigt, was die Drohne sieht.</span></div><i></i></button>
+  <button class="schalter" id="pTon" role="switch" aria-checked="true"><div><b>Ton</b><span>Geräusche im Spiel</span></div><i></i></button>
+  <div class="gruppe"><b id="pGrafikN">Grafik</b><div class="wahl3" id="pGrafik" role="group" aria-labelledby="pGrafikN"></div><p class="leise" id="pGrafikT"></p></div>
+  <div class="gruppe" id="pStilG"><b id="pStilN">Aussehen</b><div class="wahl3 zwei2" id="pStil" role="group" aria-labelledby="pStilN"></div><p class="leise" id="pStilT"></p></div>
+  <div id="pDazu"></div>
+  <button class="knopf" id="pBuch">Handbuch</button><button class="knopf" id="pNeu">Einsatz neu beginnen</button><button class="knopf" id="pEnde">Zurück zum Start</button></section>
+<section class="blatt" id="bEnde" hidden tabindex="-1" aria-labelledby="hEnde"><div class="kopf"><h2 id="hEnde"></h2></div><div class="sterne" id="eSterne" role="img"></div><p id="eText"></p><div id="eDazu" hidden></div><div class="zahlen" id="eZahlen"></div>
+  <button class="knopf haupt" id="eHaupt"></button><button class="knopf" id="eZwei"></button><button class="knopf" id="eDrei"></button></section>
+<section class="blatt" id="bFlug" hidden tabindex="-1" aria-labelledby="hFlug"><div class="kopf"><h2 id="hFlug">Was steuerst du selbst?</h2><button class="zu" aria-label="Schließen">×</button></div><div class="liste" id="flugL"></div></section>
+<section class="blatt" id="bBuch" hidden tabindex="-1" aria-labelledby="hBuch"><div class="kopf"><h2 id="hBuch">Handbuch</h2><button class="zu" aria-label="Schließen">×</button></div><div class="liste" id="buchL"></div></section>
+<section class="blatt" id="bForsch" hidden tabindex="-1" aria-labelledby="hForsch"><div class="kopf"><h2 id="hForsch">Forschung</h2><button class="zu" aria-label="Schließen">×</button></div><p id="foText"></p><div class="liste" id="foL"></div></section>
+<section class="blatt" id="bHilfe" hidden tabindex="-1" aria-labelledby="hHilfe"><div class="kopf"><h2 id="hHilfe">So spielst du</h2><button class="zu" aria-label="Schließen">×</button></div><div class="liste" id="hiL"></div>
+  <p class="leise" id="hiKonto"></p></section>
+<section class="blatt" id="bListe" hidden tabindex="-1" aria-labelledby="hListe"><div class="kopf"><h2 id="hListe">Duell</h2><button class="zu" aria-label="Schließen">×</button></div><button class="knopf haupt" id="liLauf" hidden></button><div class="wahl3 zwei2" id="liWer" role="group" aria-label="Gegen wen?"></div><div class="wahl3" id="liStufe" role="group" aria-label="Stärke der KI"></div><p class="leise" id="liText"></p><div class="gruppe" id="liNetz" hidden><label for="liCode"><b>Hast du einen Code bekommen?</b></label><div class="codezeile"><input id="liCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="knopf" id="liRein" type="button">Hineingehen</button></div><p id="liCodeT" role="status"></p></div><div class="liste" id="liL"></div><div id="liFuss"><p id="liKarteT" hidden></p><button class="knopf haupt" id="liLos"></button><a class="knopf haupt" id="liHin" target="_blank" rel="noopener" hidden></a><button class="knopf haupt" id="liTisch" hidden>Zu zweit an einem Handy</button></div></section>
+<section class="blatt" id="bRaum" hidden tabindex="-1" aria-labelledby="hRaum"><div class="kopf"><h2 id="hRaum"></h2><button class="zu" aria-label="Schließen">×</button></div><p id="raText"></p>
+  <button class="knopf haupt" id="raLos" hidden></button><div class="paar" id="raPaar" hidden><button class="knopf haupt" id="raSchick">Link schicken</button><button class="knopf" id="raKopie">Link kopieren</button></div>
+  <div class="gruppe" id="raCodeG" hidden><b id="raCodeN"></b><p class="code" id="raCode"></p></div>
+  <div class="warte" id="raStandG" hidden><i aria-hidden="true"></i><p id="raStand" role="status"></p></div></section>
+
+<script src="three.min.js?9274bbcec8"></script><script src="rahmen.js?532f6079f4"></script>
+<script src="regeln.js?4cad2f8f64"></script>
+<script src="bild.js?65d70a5967"></script>
+<script src="spiel.js?4968e9f9fc"></script>
+<script src="eroberung.js?dfb41fee0f"></script>
+<script src="flugplatz.js?6d67300753"></script>
+<script src="einsatz.js?bc791e9fa7"></script>
+</body>
+</html>

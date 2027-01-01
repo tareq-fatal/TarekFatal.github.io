@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Hochwacht</title>
-<meta name="fassung" content="36f09341e9">
+<meta name="fassung" content="09e9260706">
 <meta name="description" content="Verteidige die Stadt in den Bergen. Auch als Duell gegen einen Freund, jeder an seinem Gerät. Ohne Konto, ohne App, ohne Werbung.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="hochwacht.webmanifest">
 <style>
 @font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/lilita-one-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(schrift/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(schrift/nunito-latin-900-normal.woff2) format('woff2')}
-:root{color-scheme:light;--ink:#141a38;--papier:#fffaf0;--papier2:#f3ead8;--karte:#fff;--leise:#4c5376;--gelb:#ffc62e;--gelb2:#ffdc6b;--blau:#3a8cff;--blauT:#1a4fae;--himmel:#dcefff;--rot:#e5432a;--rotT:#b3280f;--gruen:#2f9e52;--gold:#ffb81f;--r:16px;--so:env(safe-area-inset-top,0px);--su:env(safe-area-inset-bottom,0px);--titel:'Lilita One','Arial Rounded MT Bold','Nunito',system-ui,sans-serif}
+:root{color-scheme:light;--ink:#141a38;--papier:#fffaf0;--papier2:#f3ead8;--karte:#fff;--leise:#4c5376;--gelb:#ffc62e;--gelb2:#ffdc6b;--blau:#3a8cff;--blauT:#1a4fae;--himmel:#dcefff;--rot:#e5432a;--rotT:#b3280f;--gruen:#2f9e52;--gruenT:#1d6d37;--gold:#ffb81f;--r:16px;--so:env(safe-area-inset-top,0px);--su:env(safe-area-inset-bottom,0px);--titel:'Lilita One','Arial Rounded MT Bold','Nunito',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#8cc8f2;color:var(--ink);font:800 16px/1.35 'Nunito',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
@@ -212,7 +212,8 @@ svg{flex:none}
 .zk[data-n]:not([data-n=""]) span::after{content:" " attr(data-n)}
 .zgeld,.zzeit{flex:0 0 auto;min-width:66px;padding:2px 8px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;background:var(--papier)}
 .zzeile.eng{gap:4px}.zzeile.eng .zk{font-size:12.5px;border-width:2.5px}
-.zgeld{gap:5px}.zgeld i{width:17px;height:17px;flex:none}.zgeld b,.zzeit b{font-family:var(--titel);font-weight:400;font-size:20px;line-height:1.05}
+.zgeld{display:grid;grid-template-columns:auto auto;gap:0 5px;justify-content:center;align-content:center}.zgeld i{width:17px;height:17px;flex:none}.zgeld span{grid-column:1/3;justify-self:center;font-size:13px;line-height:1.1;color:var(--gruenT);white-space:nowrap}
+.mehrgeld{animation:mehrgeld .5s ease-out}@keyframes mehrgeld{35%{transform:scale(1.28)}}@media (prefers-reduced-motion:reduce){.mehrgeld{animation:none}}#fGeldN.ertrag{color:var(--gruenT)}.zgeld b,.zzeit b{font-family:var(--titel);font-weight:400;font-size:20px;line-height:1.05}
 .zstand{flex:none;display:flex;gap:6px}.zzeit{flex-direction:column}.zzeit span{font-size:13px;line-height:1.1;color:var(--leise);white-space:nowrap}.zzeit.knapp b{color:var(--rotT)}
 .zmeld{position:absolute;left:12px;right:12px;bottom:calc(100% + 8px);width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:7px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--papier);font-size:15px;line-height:1.25;text-align:center;text-wrap:balance;box-shadow:0 3px 0 var(--ink);pointer-events:none!important}
 #zPause{position:absolute;right:6px;top:calc(50% - 24px);width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:var(--papier);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink);pointer-events:auto}#zPause svg{width:19px;height:19px}#zPause.oben{top:calc(var(--so) + 8px)}
@@ -223,13 +224,13 @@ svg{flex:none}
 .zergebnis{position:absolute;left:12px;right:12px;bottom:calc(100% + 14px);display:grid;gap:4px;justify-items:center;text-align:center;pointer-events:none!important}
 .zergebnis b{font-family:var(--titel);font-weight:400;font-size:38px;line-height:1;padding:6px 20px 9px;border:3px solid var(--ink);border-radius:20px;background:var(--gelb);box-shadow:0 4px 0 var(--ink)}.zergebnis span{padding:4px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px}
 @media (max-height:640px){.zk{min-height:46px}.zk canvas{width:32px;height:32px}.zbereit{padding:10px 12px 12px;gap:8px}.zbereit p{font-size:14px}}
-@media (max-width:430px){.zstand{flex-direction:column;gap:3px;width:98px}.zgeld,.zzeit{flex:1;min-width:0;padding:0 4px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}.zgeld i{width:14px;height:14px}.zgeld b,.zzeit b{font-size:16px}.zzeit{flex-direction:row;gap:5px}.zzeit span{font-size:12.5px}}
+@media (max-width:430px){.zstand{flex-direction:column;gap:3px;width:112px}.zgeld,.zzeit{flex:1;min-width:0;padding:0 4px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}.zgeld{grid-template-columns:auto auto auto;gap:0 4px;align-items:center}.zgeld span{grid-column:auto;font-size:12.5px}.zgeld i{width:14px;height:14px}.zgeld b,.zzeit b{font-size:16px}.zzeit{flex-direction:row;gap:5px}.zzeit span{font-size:12.5px}}
 @media (max-width:350px){.zk{font-size:12.5px}.zsp{padding:0 2px}.zzeile{gap:4px}.zzeile.eng{gap:1px}.zzeile.eng .zk{font-size:12px;letter-spacing:-.02em;border-width:2px;border-radius:11px}.zzeile.eng .zk i{font-size:14px;gap:1px}.zzeile.eng .zk i::before{width:10px;height:10px}}
 .wahl3.zwei2{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#liWer{grid-template-columns:repeat(3,minmax(0,1fr))}.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.codezeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:6px}#liCode{min-height:54px;width:100%;border:3px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);font-family:var(--titel);font-size:26px;letter-spacing:.2em;text-align:center;text-transform:uppercase;-webkit-user-select:text;user-select:text}#liCodeT{margin-top:8px;font-size:16px}#liHin{text-decoration:none;color:var(--ink)}.blatt p.code{font-family:var(--titel);font-size:44px;line-height:1.1;letter-spacing:.14em;-webkit-user-select:text;user-select:text}
 /* Warten auf den anderen: ein Punkt, der ruhig atmet */.warte{display:flex;gap:12px;align-items:center;min-height:44px}.warte i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--gruen);border:3px solid var(--ink);animation:atmen 2.4s ease-in-out infinite}@keyframes atmen{50%{transform:scale(.62)}}.warte.schlecht i{background:var(--rot);animation:none}@media (prefers-reduced-motion:reduce){.warte i{animation:none}}
 /* Zwei Bauzeilen. Am Tisch (kurz) ist immer nur eine zu sehen */.zzeile .zmehr{display:none;color:var(--ink)}.zmehr svg{margin:auto}.zsp.kurz .zmehr{display:flex}.zsp.kurz:not(.mehr) .schwer,.zsp.kurz.mehr .grund{display:none}.s0 .zmehr,.s1 .zmehr{background:var(--papier)}
-/* Allein am Gerät und mehr breit als hoch: Bedienfeld rechts neben dem Feld */#zwei.daneben .zsp{left:auto;right:20px;bottom:auto;top:50%;width:380px;margin:0;transform:translateY(-50%);gap:10px}#zwei.daneben .zzeile{gap:8px}#zwei.daneben .zk{min-height:66px}#zwei.daneben .zstand{flex-direction:column;gap:4px;width:112px}#zwei.daneben .zgeld,#zwei.daneben .zzeit{flex:1;border-width:2.5px;border-radius:11px;box-shadow:0 2px 0 var(--ink)}#zwei.daneben .zgeld b,#zwei.daneben .zzeit b{font-size:17px}#zwei.daneben .zzeit{flex-direction:row;gap:6px;padding:0 4px}
-@media (max-height:520px){#zwei.daneben .zsp{width:min(330px,50vw);right:calc(env(safe-area-inset-right,0px) + 8px);gap:7px;top:calc(50% + 24px)}#zwei.daneben .zzeile{gap:5px}#zwei.daneben .zk{min-height:58px}#zwei.daneben .zstand{width:104px}#zwei.daneben .zzeit b{font-size:16px}#zwei.daneben .zzeit{gap:4px;padding:0 2px}}
+/* Allein am Gerät und mehr breit als hoch: Bedienfeld rechts neben dem Feld */#zwei.daneben .zsp{left:auto;right:20px;bottom:auto;top:50%;width:380px;margin:0;transform:translateY(-50%);gap:10px}#zwei.daneben .zzeile{gap:8px}#zwei.daneben .zk{min-height:66px}#zwei.daneben .zstand{flex-direction:column;gap:4px;width:124px}#zwei.daneben .zgeld{grid-template-columns:auto auto auto;align-items:center;padding:0 4px}#zwei.daneben .zgeld span{grid-column:auto}#zwei.daneben .zgeld,#zwei.daneben .zzeit{flex:1;border-width:2.5px;border-radius:11px;box-shadow:0 2px 0 var(--ink)}#zwei.daneben .zgeld b,#zwei.daneben .zzeit b{font-size:17px}#zwei.daneben .zzeit{flex-direction:row;gap:6px;padding:0 4px}
+@media (max-height:520px){#zwei.daneben .zsp{width:min(330px,50vw);right:calc(env(safe-area-inset-right,0px) + 8px);gap:7px;top:calc(50% + 24px)}#zwei.daneben .zzeile{gap:5px}#zwei.daneben .zk{min-height:58px}#zwei.daneben .zstand{width:114px}#zwei.daneben .zgeld{gap:0 4px;padding:0 2px}#zwei.daneben .zgeld i{width:14px;height:14px}#zwei.daneben .zgeld b{font-size:16px}#zwei.daneben .zgeld span{font-size:12.5px}#zwei.daneben .zzeit b{font-size:16px}#zwei.daneben .zzeit{gap:4px;padding:0 2px}}
 @media (orientation:landscape) and (max-height:520px){#zwei:not(.daneben)::after{content:"Dreht das Handy hochkant, dann passt für jeden alles hin.";position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:var(--papier);font-size:19px;pointer-events:auto}}
 #start .recht{grid-column:1/-1;display:flex;justify-content:center;gap:10px;margin:-6px 0 -10px}.recht a{min-height:44px;padding:0 12px;display:flex;align-items:center;color:#fff;font-size:14px;text-underline-offset:3px;text-shadow:0 1px 2px #141a38,0 0 6px #141a38,0 0 10px #141a38}
 </style>
@@ -263,7 +264,7 @@ svg{flex:none}
   <div id="banner" hidden aria-hidden="true"><b id="bannerT"></b><span id="bannerU"></span></div>
   <div id="oben">
     <div class="feld" id="fLeben"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#ffd5cb" stroke="#141a38" stroke-width="2.500"/><path d="M18 27.500S8.500 21.800 8.500 15.600c0-3 2.200-5.100 4.800-5.100 2 0 3.700 1.100 4.700 2.900 1-1.800 2.700-2.900 4.700-2.900 2.600 0 4.800 2.100 4.800 5.100 0 6.200-9.500 11.900-9.500 11.900z" fill="#e5432a" stroke="#141a38" stroke-width="2"/></svg><div><small id="fLebenN">Stadt</small><b id="leben">20</b></div></div>
-    <div class="feld" id="fGeld"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#ffb81f" stroke="#141a38" stroke-width="2.500"/><circle cx="18" cy="18" r="10.500" fill="#ffd95e" stroke="#c98200" stroke-width="2"/><path d="M14 13h8M18 13v10" stroke="#a36400" stroke-width="3" stroke-linecap="round"/></svg><div><small>Taler</small><b id="geld">0</b></div></div>
+    <div class="feld" id="fGeld"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#ffb81f" stroke="#141a38" stroke-width="2.500"/><circle cx="18" cy="18" r="10.500" fill="#ffd95e" stroke="#c98200" stroke-width="2"/><path d="M14 13h8M18 13v10" stroke="#a36400" stroke-width="3" stroke-linecap="round"/></svg><div><small id="fGeldN">Taler</small><b id="geld">0</b></div></div>
     <div class="feld" id="fWelle"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.500" fill="#cfe5ff" stroke="#141a38" stroke-width="2.500"/><path d="M12.500 27V9.500" stroke="#141a38" stroke-width="3" stroke-linecap="round"/><path d="M13.500 10h12l-3.300 4.300 3.300 4.200h-12z" fill="#3a8cff" stroke="#141a38" stroke-width="2" stroke-linejoin="round"/></svg><div><small id="fWelleN">Welle</small><b id="wNr">0 von 20</b></div></div>
     <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg>Pause</button>
   </div>
@@ -359,10 +360,10 @@ svg{flex:none}
   <div class="warte" id="raStandG" hidden><i aria-hidden="true"></i><p id="raStand" role="status"></p></div></section>
 
 <script src="three.min.js?9274bbcec8"></script><script src="rahmen.js?532f6079f4"></script>
-<script src="regeln.js?4cad2f8f64"></script>
-<script src="bild.js?65d70a5967"></script>
-<script src="spiel.js?4968e9f9fc"></script>
-<script src="eroberung.js?dfb41fee0f"></script>
+<script src="regeln.js?0de0ec9e59"></script>
+<script src="bild.js?f0ab86e649"></script>
+<script src="spiel.js?88c12c1212"></script>
+<script src="eroberung.js?0349d66b29"></script>
 <script src="flugplatz.js?6d67300753"></script>
 <script src="einsatz.js?bc791e9fa7"></script>
 </body>

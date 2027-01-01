@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Hochwacht</title>
-<meta name="fassung" content="1cc1c649fd">
+<meta name="fassung" content="488dba31fe">
 <meta name="description" content="Verteidige die Stadt in den Bergen. Auch als Duell gegen einen Freund, jeder an seinem Gerät. Ohne Konto, ohne App, ohne Werbung.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
@@ -174,7 +174,7 @@ svg{flex:none}
 /* Im Spiel: links das Ziel mit seinem Fortschritt, rechts die Warnung vor dem Blitzangriff */
 #zaehler{overflow:hidden;isolation:isolate}#zaehler::before{content:"";position:absolute;inset:0;z-index:-1;width:var(--p,0%);background:rgba(255,184,31,.5)}#zaehler.eng::before{background:rgba(229,67,42,.4)}
 #warnung{position:absolute;right:8px;top:calc(var(--so) + 64px);display:flex;align-items:center;border:3px solid var(--ink);border-radius:99px;background:var(--papier);padding:3px 13px;font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--ink);pointer-events:none!important}#warnung.jetzt{background:var(--rotT);color:#fff}@media(max-width:374px){#zaehler,#warnung{font-size:13px}#zaehler{padding:3px 9px 3px 6px;gap:4px}#warnung{padding:3px 9px}}@media(max-width:339px){#zaehler,#warnung{font-size:12.5px}}@media(min-width:700px) and (max-width:900px){#zaehler,#warnung{font-size:13.5px}}
-#kLandung[aria-pressed=true]{background:var(--gelb)}
+#kLandung[aria-pressed=true],#kEmp[aria-pressed=true]{background:var(--gelb)}
 /* ---------- Querformat und breite Schirme ---------- */
 @media (min-aspect-ratio:21/20){
   #unten{left:auto;top:calc(var(--so) + 8px);width:300px;padding:0 10px 10px 0;align-content:end;overflow:hidden auto;scrollbar-width:none}
@@ -193,6 +193,10 @@ svg{flex:none}
 @media (max-width:430px){.feld{padding-right:10px;gap:5px;flex:none}.feld>svg{width:32px;height:32px}.feld b{font-size:18.5px}#oben{gap:5px;padding-left:6px;padding-right:6px}}
 @media (max-width:360px){#oben{gap:3px;padding-left:4px;padding-right:4px}.feld{padding:2px 7px 2px 2px;gap:3px}.feld>svg{width:25px;height:25px}.feld b{font-size:16.5px}#pause{min-width:49px;padding:0 2px}.knopf{font-size:17px;padding:8px 10px}#welle{padding:5px 6px 5px 10px;font-size:18px}.neben{min-width:54px}.modus{gap:0 4px;padding-right:4px}.modus canvas{width:42px;height:42px}.modus b{font-size:16.5px}.modus i{top:-22px}.modus#mWacht b{font-size:22px}.klein4{gap:5px}.klein4 button{font-size:13px;letter-spacing:-.4px;border-width:2px}.spruch{font-size:14px;padding:4px 12px}}
 /* Hochformat: Alle Einsätze stehen in einer Reihe über dem Wellenknopf. So verdecken sie weder Feld noch Fahrrinne. Beim Bauen und Auswählen treten sie ganz zurück. */@media (max-aspect-ratio:21/20){#links,#rechts{display:flex;align-items:stretch;gap:4px}#links{left:6px}#rechts{right:6px}.rund{width:min(84px,calc((100vw - 34px)/6));padding:4px 0;min-height:60px;letter-spacing:-.45px}@media (max-width:420px){.rund{letter-spacing:-.8px;border-width:2.500px}.rund small{letter-spacing:-.6px}}@media (max-width:374px){.rund{font-size:12px}}@media (max-width:340px){.rund{font-size:11px;letter-spacing:-.9px}}#rechts.still,#links.still{display:none}}@media (max-width:360px){#serie b{font-size:30px}}
+/* Kleines Handy quer: Neben der Leiste rechts bleibt oben nur Platz für die Zahlen, ohne ihre Zeichen */
+@media (min-aspect-ratio:21/20) and (max-width:760px){.feld>svg{display:none}.feld{padding:2px 11px}#meld{max-width:calc(100vw - 410px)}}@media (min-aspect-ratio:21/20) and (max-width:620px){#oben{gap:4px;padding-left:4px;padding-right:4px}.feld{padding:2px 8px}.feld b{font-size:16px}.feld small{font-size:12px}#pause{min-width:48px;padding:0 2px}#meld{max-width:calc(100vw - 320px)}}
+/* Im Duell stehen links fünf Knöpfe. Liegt ein Handy quer, rücken sie enger zusammen, sonst reichten sie bis über die Anzeige */
+@media (min-aspect-ratio:21/20) and (max-height:440px){#links.voll{gap:5px}#links.voll .rund{min-height:50px;padding:1px 3px 2px}#links.voll .rund svg{width:18px;height:18px}}@media (min-aspect-ratio:21/20) and (max-height:350px){#links.voll{grid-template-columns:auto auto}}
 @media (max-height:420px){.logo{font-size:44px;--rand:9px}.spruch{display:none}.modus,.modus#mWacht{min-height:58px}.modus canvas,.modus#mWacht canvas{width:48px;height:48px}.klein4 button{min-height:50px}#start{padding-top:12px;padding-bottom:12px}#start .unten{gap:9px 8px}}
 @media (max-height:600px) and (max-aspect-ratio:21/20){.logo{font-size:48px;--rand:10px}.spruch{margin-top:8px}.modus{min-height:66px}.modus canvas{width:50px;height:50px}.modus#mWacht{min-height:72px}.modus#mWacht canvas{width:60px;height:60px}#start{padding-top:calc(var(--so) + 12px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#alarm{display:none}}
@@ -228,7 +232,7 @@ svg{flex:none}
 @media (max-width:350px){.zk{font-size:12.5px}.zsp{padding:0 2px}.zzeile{gap:4px}.zzeile.eng{gap:1px}.zzeile.eng .zk{font-size:12px;letter-spacing:-.02em;border-width:2px;border-radius:11px}.zzeile.eng .zk i{font-size:14px;gap:1px}.zzeile.eng .zk i::before{width:10px;height:10px}}
 .wahl3.zwei2{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#liWer{grid-template-columns:repeat(3,minmax(0,1fr))}.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.codezeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:6px}#liCode{min-height:54px;width:100%;border:3px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);font-family:var(--titel);font-size:26px;letter-spacing:.2em;text-align:center;text-transform:uppercase;-webkit-user-select:text;user-select:text}#liCodeT{margin-top:8px;font-size:16px}#liHin{text-decoration:none;color:var(--ink)}.blatt p.code{font-family:var(--titel);font-size:44px;line-height:1.1;letter-spacing:.14em;-webkit-user-select:text;user-select:text}
 /* Warten auf den anderen: ein Punkt, der ruhig atmet */.warte{display:flex;gap:12px;align-items:center;min-height:44px}.warte i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--gruen);border:3px solid var(--ink);animation:atmen 2.4s ease-in-out infinite}@keyframes atmen{50%{transform:scale(.62)}}.warte.schlecht i{background:var(--rot);animation:none}@media (prefers-reduced-motion:reduce){.warte i{animation:none}}
-/* Zwei Bauzeilen. Am Tisch (kurz) ist immer nur eine zu sehen */.zzeile .zmehr{display:none;color:var(--ink)}.zmehr svg{margin:auto}.zsp.kurz .zmehr{display:flex}.zsp.kurz:not(.mehr) .schwer,.zsp.kurz.mehr .grund{display:none}.s0 .zmehr,.s1 .zmehr{background:var(--papier)}
+/* Zwei Bauzeilen. Am Tisch (kurz) ist immer nur eine zu sehen */.zzeile .zmehr{display:none;color:var(--ink)}.zmehr svg{margin:auto}.zsp.kurz .zmehr{display:flex}.zsp.kurz:not(.mehr) .schwer,.zsp.kurz.mehr .grund{display:none}/* Sieben Knöpfe in einer Zeile: Wer einen langen Namen hat, bekommt mehr Platz */.zsp.kurz .zzeile.eng .zk{flex:1 1 auto;min-width:44px}.zsp.kurz .zk .lang{letter-spacing:-.3px}@media (max-width:375px){.zsp.kurz .zk .lang{font-size:12px;letter-spacing:-.5px}}@media (max-width:350px){.zsp.kurz .zk .lang{font-size:11px;letter-spacing:-.06em}}.s0 .zmehr,.s1 .zmehr{background:var(--papier)}
 /* Allein am Gerät und mehr breit als hoch: Bedienfeld rechts neben dem Feld */#zwei.daneben .zsp{left:auto;right:20px;bottom:auto;top:50%;width:380px;margin:0;transform:translateY(-50%);gap:10px}#zwei.daneben .zzeile{gap:8px}#zwei.daneben .zk{min-height:66px}#zwei.daneben .zstand{flex-direction:column;gap:4px;width:124px}#zwei.daneben .zgeld{grid-template-columns:auto auto auto;align-items:center;padding:0 4px}#zwei.daneben .zgeld span{grid-column:auto}#zwei.daneben .zgeld,#zwei.daneben .zzeit{flex:1;border-width:2.5px;border-radius:11px;box-shadow:0 2px 0 var(--ink)}#zwei.daneben .zgeld b,#zwei.daneben .zzeit b{font-size:17px}#zwei.daneben .zzeit{flex-direction:row;gap:6px;padding:0 4px}
 @media (max-height:520px){#zwei.daneben .zsp{width:min(330px,50vw);right:calc(env(safe-area-inset-right,0px) + 8px);gap:7px;top:calc(50% + 24px)}#zwei.daneben .zzeile{gap:5px}#zwei.daneben .zk{min-height:58px}#zwei.daneben .zstand{width:114px}#zwei.daneben .zgeld{gap:0 4px;padding:0 2px}#zwei.daneben .zgeld i{width:14px;height:14px}#zwei.daneben .zgeld b{font-size:16px}#zwei.daneben .zgeld span{font-size:12.5px}#zwei.daneben .zzeit b{font-size:16px}#zwei.daneben .zzeit{gap:4px;padding:0 2px}}
 @media (orientation:landscape) and (max-height:520px){#zwei:not(.daneben)::after{content:"Dreht das Handy hochkant, dann passt für jeden alles hin.";position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:var(--papier);font-size:19px;pointer-events:auto}}
@@ -284,6 +288,7 @@ svg{flex:none}
     <button class="rund" id="kLandung" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h16M11 5v3M5 12.500a5 5 0 0 1 5-4.500h3a6 6 0 0 1 6 6v1H8a3 3 0 0 1-3-2.500zM5 12H2v-2.500M8 18.500h11M10.500 15v3.500M16 15v3.500"/></svg>Landung<small id="kLandungT"></small></button>
     <button class="rund" id="kDelta" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 17-9-3.500-9 3.500z"/><path d="M12 9.500v7"/></svg>Delta<small id="kDeltaT"></small></button>
     <button class="rund" id="kSchwarm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M9 5.500h6M5 12v5M2 14.500h6M19 12v5M16 14.500h6M12 14.500v5.500M9 17.500h6"/></svg>Schwarm</button>
+    <button class="rund" id="kEmp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.500l-5 9h4l-1 8 5.500-10h-4.500z"/><path d="M5 6.500a8.500 8.500 0 0 0 0 11M19 6.500a8.500 8.500 0 0 1 0 11"/></svg>EMP<small id="kEmpT"></small></button>
     <button class="rund" id="kSchlag" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/></svg>Artillerie</button>
     <button class="rund" id="kTrupp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg>Hilfe holen</button>
   </div>
@@ -360,10 +365,10 @@ svg{flex:none}
   <div class="warte" id="raStandG" hidden><i aria-hidden="true"></i><p id="raStand" role="status"></p></div></section>
 
 <script src="three.min.js?9274bbcec8"></script><script src="rahmen.js?532f6079f4"></script>
-<script src="regeln.js?0de0ec9e59"></script>
-<script src="bild.js?f0ab86e649"></script>
-<script src="spiel.js?20a7502c08"></script>
-<script src="eroberung.js?0349d66b29"></script>
+<script src="regeln.js?0979a77266"></script>
+<script src="bild.js?de0176d301"></script>
+<script src="spiel.js?7591800b8f"></script>
+<script src="eroberung.js?5b28f63b81"></script>
 <script src="flugplatz.js?6d67300753"></script>
 <script src="einsatz.js?bc791e9fa7"></script>
 </body>

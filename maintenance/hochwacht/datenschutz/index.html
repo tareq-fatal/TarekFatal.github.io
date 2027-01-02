@@ -22,6 +22,11 @@
   .small{color:var(--muted);font-size:15px}
   a{color:var(--link);overflow-wrap:anywhere}
   a:focus-visible{outline:3px solid #8fd3ff;outline-offset:3px;border-radius:4px}
+  .sprachen{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 24px}
+  .sprachen a{display:inline-flex;align-items:center;min-height:44px}
+  section+section{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+  section[dir=rtl] h1{line-height:1.35}
+  section>.zurueck{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
   footer{max-width:720px;margin:0 auto;padding:16px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
   footer a{display:inline-block;padding:12px 12px 12px 0}
 </style>
@@ -29,6 +34,8 @@
 <body>
 <header><a class="brand" href="../">Hochwacht</a></header>
 <main>
+<nav class="sprachen" aria-label="Sprache"><a href="#de" lang="de">Deutsch</a><a href="#en" lang="en">English</a><a href="#ar" lang="ar">العربية</a><a href="#zh" lang="zh-Hans">中文</a></nav>
+<section id="de" lang="de">
 <h1>Datenschutz im Spiel Hochwacht</h1>
 <p class="small">Stand: Januar 2027</p>
 
@@ -39,12 +46,71 @@
 <p>Das Spiel ist mit einem Passwort geschützt. Ihr Browser prüft es auf Ihrem Gerät, es wird nicht übertragen. Damit Sie es nicht jedes Mal eingeben müssen, merkt sich Ihr Gerät einen daraus berechneten Schlüssel (localStorage, Eintrag „hochwacht.eingang“). Auch ein Einladungslink zum Duell enthält diesen Schlüssel. Er steht hinter dem Zeichen #, diesen Teil schickt Ihr Browser nicht an den Server.</p>
 
 <h2>Spielstand</h2>
-<p>Das Spiel speichert Ihren Spielstand und Ihre Einstellungen auf Ihrem Gerät (localStorage, Einträge, die mit „hochwacht“ beginnen). Die Angaben werden nicht an mich übertragen. Sie können sie jederzeit über die Einstellungen Ihres Browsers löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
+<p>Das Spiel speichert Ihren Spielstand, Ihre Einstellungen und die gewählte Sprache auf Ihrem Gerät (localStorage, Einträge, die mit „hochwacht“ beginnen). Die Angaben werden nicht an mich übertragen. Sie können sie jederzeit über die Einstellungen Ihres Browsers löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
 
 <h2>Duell übers Internet</h2>
 <p>Nur wenn Sie ein Duell übers Internet öffnen oder annehmen, verbindet sich Ihr Browser mit zwei Diensten: mit dem Vermittlungsserver des freien Projekts PeerJS (0.peerjs.com), über den sich die beiden Geräte finden, und mit einem Server der Cloudflare, Inc. (stun.cloudflare.com), der Ihrem Gerät seine öffentliche Adresse nennt. Dabei werden Ihre IP-Adresse und ein zufälliger Raumcode übertragen, auch in die USA.</p>
 <p>Die Spielzüge gehen danach direkt und verschlüsselt von Gerät zu Gerät. Ihr Mitspieler kann dabei technisch bedingt Ihre IP-Adresse sehen. Ich erhalte diese Daten nicht. Solange das Fenster offen ist, merkt sich Ihr Browser den Raumcode (sessionStorage, Einträge „hwRaum“ und „hwMarke“).</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil das Duell übers Internet ohne diese Verbindung nicht möglich ist. Alle anderen Spielarten brauchen keine Verbindung.</p>
+<a class="zurueck" href="../">Zurück zum Spiel</a>
+</section>
+<section id="en" lang="en">
+<h1>Privacy in the game Hochwacht</h1>
+<p class="small">As of January 2027. This is a translation of the German text above.</p>
+
+<h2>In short</h2>
+<p>The game needs no account, shows no ads, sets no cookies and does not analyse what you do. The person responsible is Tarek Fatal; the address is in the <a href="/impressum/" hreflang="de">legal notice</a> (in German). For the delivery of this page and for your rights, the general <a href="/datenschutz/" hreflang="de">privacy policy</a> applies (in German).</p>
+
+<h2>Password</h2>
+<p>The game is protected by a password. Your browser checks it on your device; it is not sent anywhere. So that you do not have to type it every time, your device remembers a key calculated from it (localStorage, entry “hochwacht.eingang”). An invitation link to a duel contains this key too. It comes after the # sign, and your browser does not send that part to the server.</p>
+
+<h2>Saved game</h2>
+<p>The game stores your progress, your settings and the chosen language on your device (localStorage, entries beginning with “hochwacht”). None of this is sent to me. You can delete it at any time in your browser settings. The legal basis is section 25(2) no. 2 of the German TDDDG.</p>
+
+<h2>Duel over the internet</h2>
+<p>Only when you open or accept a duel over the internet does your browser connect to two services: the signalling server of the free project PeerJS (0.peerjs.com), through which the two devices find each other, and a server of Cloudflare, Inc. (stun.cloudflare.com), which tells your device its public address. Your IP address and a random room code are transmitted, also to the USA.</p>
+<p>After that, the moves go directly and encrypted from device to device. For technical reasons the other player can see your IP address. I do not receive this data. While the window is open, your browser remembers the room code (sessionStorage, entries “hwRaum” and “hwMarke”).</p>
+<p>The legal basis is Art. 6(1)(b) GDPR, because a duel over the internet is not possible without this connection. All other modes need no connection.</p>
+<a class="zurueck" href="../">Back to the game</a>
+</section>
+<section id="ar" lang="ar" dir="rtl">
+<h1>الخصوصية في لعبة <bdi dir="ltr">Hochwacht</bdi></h1>
+<p class="small">يناير 2027. هذه ترجمة للنص الألماني أعلاه.</p>
+
+<h2>باختصار</h2>
+<p>لا تحتاج اللعبة إلى حساب، ولا تعرض إعلانات، ولا تستخدم ملفات تعريف الارتباط، ولا تحلّل ما تفعله. المسؤول هو طارق فتال (<bdi dir="ltr">Tarek Fatal</bdi>)، وعنوانه في <a href="/impressum/" hreflang="de">بيانات الناشر</a> (بالألمانية). أما تسليم الصفحة وحقوقك فتسري عليهما <a href="/datenschutz/" hreflang="de">سياسة الخصوصية العامة</a> (بالألمانية).</p>
+
+<h2>كلمة المرور</h2>
+<p>اللعبة محمية بكلمة مرور. يتحقق منها متصفحك على جهازك ولا تُرسل إلى أي مكان. وحتى لا تضطر إلى إدخالها كل مرة، يتذكر جهازك مفتاحًا محسوبًا منها (<bdi dir="ltr">localStorage</bdi>، المُدخل <bdi dir="ltr">hochwacht.eingang</bdi>). ورابط الدعوة إلى المبارزة يحتوي هذا المفتاح أيضًا بعد العلامة <bdi dir="ltr">#</bdi>، وهذا الجزء لا يرسله متصفحك إلى الخادم.</p>
+
+<h2>حفظ اللعبة</h2>
+<p>تحفظ اللعبة تقدّمك وإعداداتك واللغة المختارة على جهازك (<bdi dir="ltr">localStorage</bdi>، المُدخلات التي تبدأ بـ <bdi dir="ltr">hochwacht</bdi>). لا يُرسل شيء من ذلك إليّ، ويمكنك حذفه في أي وقت من إعدادات متصفحك. الأساس القانوني هو الفقرة 25 (2) رقم 2 من القانون الألماني <bdi dir="ltr">TDDDG</bdi>.</p>
+
+<h2>المبارزة عبر الإنترنت</h2>
+<p>فقط حين تفتح مبارزة عبر الإنترنت أو تقبلها يتصل متصفحك بخدمتين: خادم الوساطة للمشروع الحر <bdi dir="ltr">PeerJS (0.peerjs.com)</bdi> الذي يجد الجهازان بعضهما عبره، وخادم لشركة <bdi dir="ltr">Cloudflare, Inc. (stun.cloudflare.com)</bdi> يخبر جهازك بعنوانه العام. يُرسل حينها عنوان <bdi dir="ltr">IP</bdi> الخاص بك ورمز غرفة عشوائي، إلى الولايات المتحدة أيضًا.</p>
+<p>بعد ذلك تنتقل الحركات مباشرة ومشفّرة من جهاز إلى جهاز. ولأسباب تقنية يستطيع اللاعب الآخر رؤية عنوان <bdi dir="ltr">IP</bdi> الخاص بك. لا أتلقى هذه البيانات. وما دامت النافذة مفتوحة يتذكر متصفحك رمز الغرفة (<bdi dir="ltr">sessionStorage</bdi>، المُدخلان <bdi dir="ltr">hwRaum</bdi> و<bdi dir="ltr">hwMarke</bdi>).</p>
+<p>الأساس القانوني هو المادة 6 (1) (ب) من اللائحة العامة لحماية البيانات، لأن المبارزة عبر الإنترنت غير ممكنة دون هذا الاتصال. أما أنماط اللعب الأخرى فلا تحتاج إلى اتصال.</p>
+<a class="zurueck" href="../">العودة إلى اللعبة</a>
+</section>
+<section id="zh" lang="zh-Hans">
+<h1>Hochwacht 游戏隐私说明</h1>
+<p class="small">2027 年 1 月。本文是上方德语文本的译文。</p>
+
+<h2>简单来说</h2>
+<p>本游戏不需要账号，不显示广告，不使用 Cookie，也不分析你的行为。负责人是 Tarek Fatal，地址见<a href="/impressum/" hreflang="de">网站信息</a>（德语）。关于网页的传送以及你的权利，适用通用的<a href="/datenschutz/" hreflang="de">隐私政策</a>（德语）。</p>
+
+<h2>密码</h2>
+<p>本游戏受密码保护。你的浏览器在你的设备上检查密码，不会把它传出去。为了不必每次输入，你的设备会记住由密码计算出的密钥（localStorage，条目“hochwacht.eingang”）。对决的邀请链接也包含这个密钥，它位于 # 号之后，浏览器不会把这一部分发送给服务器。</p>
+
+<h2>存档</h2>
+<p>游戏把你的进度、设置和所选语言保存在你的设备上（localStorage，以“hochwacht”开头的条目）。这些内容不会发送给我。你可以随时在浏览器设置中删除。法律依据是德国 TDDDG 第 25 条第 2 款第 2 项。</p>
+
+<h2>联网对决</h2>
+<p>只有当你发起或接受联网对决时，你的浏览器才会连接两项服务：免费项目 PeerJS 的中介服务器（0.peerjs.com），两台设备通过它找到对方；以及 Cloudflare, Inc. 的服务器（stun.cloudflare.com），它告诉你的设备自己的公网地址。此时会传输你的 IP 地址和一个随机房间码，也会传到美国。</p>
+<p>之后，操作在两台设备之间直接加密传输。由于技术原因，对方玩家可以看到你的 IP 地址。我不会收到这些数据。只要窗口开着，浏览器就会记住房间码（sessionStorage，条目“hwRaum”和“hwMarke”）。</p>
+<p>法律依据是《通用数据保护条例》（GDPR）第 6 条第 1 款 b 项，因为没有这种连接就无法进行联网对决。其他玩法都不需要联网。</p>
+<a class="zurueck" href="../">返回游戏</a>
+</section>
 </main>
 <footer><a href="../">Zurück zum Spiel</a> <a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutzerklärung</a> <a href="../lizenzen.txt">Lizenzen</a></footer>
 </body>

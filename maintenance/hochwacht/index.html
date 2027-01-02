@@ -22,22 +22,22 @@
 <link rel="manifest" href="hochwacht.webmanifest">
 <link rel="preload" href="three.min.js?9274bbcec8" as="script">
 <style id="eingangStil">
-@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/lilita-one-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(schrift/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(schrift/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/lilita-one-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(schrift/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(schrift/nunito-latin-900-normal.woff2) format('woff2')}@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+600-6FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:'Baloo Bhaijaan 2';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/baloo-bhaijaan-2-arabic-700-normal.woff2) format('woff2');unicode-range:U+600-6FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:'Baloo Bhaijaan 2';font-style:normal;font-weight:800;font-display:swap;src:url(schrift/baloo-bhaijaan-2-arabic-800-normal.woff2) format('woff2');unicode-range:U+600-6FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;min-height:100%;background:#141a38;color:#141a38;font:800 17px/1.4 'Nunito',system-ui,sans-serif}
+html,body{margin:0;min-height:100%;background:#141a38;color:#141a38;font:800 17px/1.4 'Nunito','Baloo Bhaijaan 2',system-ui,sans-serif}
 body{min-height:100vh;min-height:100dvh;display:grid;align-content:end;justify-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(rgba(20,26,56,0) 34vh,#141a38 48vh),url(eingang.jpg) 46% 0/auto 49vh no-repeat #141a38}
 main{width:min(440px,100%);display:grid;gap:14px;padding:22px 20px 20px;background:#fffaf0;border:3px solid #141a38;border-radius:24px;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 10px 30px rgba(0,0,0,.35)}
-h1{margin:0;font:400 40px/1 'Lilita One','Nunito',system-ui,sans-serif}p{margin:0;color:#4c5376}
+h1{margin:0;font:400 40px/1 'Lilita One','Lalezar','Nunito',system-ui,sans-serif}p{margin:0;color:#4c5376}
 form{display:grid;gap:12px}label{display:grid;gap:6px;color:#141a38}
-input{width:100%;min-height:56px;padding:8px 14px;border:3px solid #141a38;border-radius:16px;background:#fff;color:#141a38;font:800 20px/1.2 'Nunito',system-ui,sans-serif}
+input{width:100%;min-height:56px;padding:8px 14px;border:3px solid #141a38;border-radius:16px;background:#fff;color:#141a38;font:800 20px/1.2 'Nunito','Baloo Bhaijaan 2',system-ui,sans-serif}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #3a8cff;outline-offset:3px}
-button{min-height:58px;border:3px solid #141a38;border-radius:16px;background:linear-gradient(#ffdc6b,#ffc62e);box-shadow:0 4px 0 #141a38;color:#141a38;font:400 23px/1 'Lilita One','Nunito',system-ui,sans-serif;cursor:pointer}
+button{min-height:58px;border:3px solid #141a38;border-radius:16px;background:linear-gradient(#ffdc6b,#ffc62e);box-shadow:0 4px 0 #141a38;color:#141a38;font:400 23px/1 'Lilita One','Lalezar','Nunito',system-ui,sans-serif;cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #141a38}button:disabled{opacity:.6}
 #eSatz{color:#b3280f}#eWarte{color:#fff;font-size:19px;text-align:center;padding:26px 0;text-shadow:0 1px 3px #141a38}
 .klein{font-size:15px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px}
-nav a,nav button{min-height:44px;min-width:44px;padding:0 10px;display:flex;align-items:center;color:#fff;font:800 15px/1 'Nunito',system-ui,sans-serif;background:none;border:0;box-shadow:none;text-underline-offset:3px;cursor:pointer}
+nav a,nav button{min-height:44px;min-width:44px;padding:0 10px;display:flex;align-items:center;color:#fff;font:800 15px/1 'Nunito','Baloo Bhaijaan 2',system-ui,sans-serif;background:none;border:0;box-shadow:none;text-underline-offset:3px;cursor:pointer}
 nav button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-/* Arabisch und Chinesisch kommen aus der Schrift des Geräts, sonst wären sie hier dünn */:lang(ar) button,:lang(zh) button{font-weight:900}
+/* Chinesisch kommt aus der Schrift des Geräts, sonst wäre es hier dünn */:lang(zh) button{font-weight:900}:lang(ar) p{line-height:1.55}
 /* Mehr breit als hoch: Das Bild füllt alles, die Karte steht rechts daneben */
 @media (min-aspect-ratio:11/10){body{align-content:center;justify-items:end;padding-inline:max(16px,6vw);background:linear-gradient(90deg,rgba(20,26,56,0) 45%,rgba(20,26,56,.72)),url(eingang.jpg) 30% 60%/cover no-repeat #141a38}nav{width:min(440px,100%)}}
 @media (min-aspect-ratio:11/10) and (max-height:560px){body{grid-template-columns:1fr minmax(0,430px);grid-template-rows:1fr auto;gap:0 20px;align-content:stretch;padding-block:12px;padding-inline:calc(env(safe-area-inset-left,0px) + 16px) calc(env(safe-area-inset-right,0px) + 16px)}main{grid-area:1/2/3/3;align-self:center;padding:14px 18px 18px;gap:9px}h1{font-size:30px}#eHinweis{display:none}#eSprachen{grid-area:1/1;align-self:end;justify-self:start;width:auto}#eRecht{grid-area:2/1;justify-self:start;width:auto}#eWarte{grid-area:1/1/3/3;align-self:center;justify-self:center}}
@@ -59,6 +59,6 @@ nav button[aria-pressed=true]{text-decoration:underline;text-decoration-thicknes
 <nav id="eSprachen" hidden></nav>
 <nav id="eRecht"><a href="/impressum/" id="eImpressum"></a><a href="datenschutz/" id="eDatenschutz"></a></nav>
 <noscript><p style="color:#fff">Dieses Spiel braucht JavaScript.</p></noscript>
-<script src="eingang.js?33185ae67c" data-paket="spiel.bin?738b9c0548"></script>
+<script src="eingang.js?6c9d480fb2" data-paket="spiel.bin?df0236492c"></script>
 </body>
 </html>
